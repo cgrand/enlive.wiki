@@ -22,6 +22,12 @@ A trickier to translate CSS selector is @a[href]@ which is @[[:a (attr? :href)]â
 
 At this point, you should understand that @[:.foo [:a (attr? :href)] :em]@ is CSS's @.foo a[href] em@.
 
+h1. Resources
+
+@html-resource@ and @xml-resource@ are helper functions to build a tree suitable for processing with Enlive. They take one only arg which can be: a string (denoting a resource *on the classpath*), a java.io.File, a java.io.Reader, a java.io.InputStream, a java.net.URI or a java.net.URL, a collection of nodes, a single nodes. (Nodes are maps.)
+
+@html-resource@ uses "Tagsoup":http://www.ccil.org/~cowan/XML/tagsoup/ to parse the resource, @xml-resource@ uses the default SAX parser.
+
 h1. Tutorial
 
 [[Getting started]]
