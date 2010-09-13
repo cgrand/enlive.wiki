@@ -1,3 +1,5 @@
-Welcome to the Enlive wiki!
+h1. What is Enlive?
 
-[[Getting started]]
+Enlive is an extraction and transformation library for HTML and XML documents. It uses CSS-like selectors.
+
+Its main applications are *screenscraping* and *templating*.
