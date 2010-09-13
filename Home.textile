@@ -18,7 +18,8 @@ pre. (ns screenscraping
 
 Retrieve the url of the latest "Penny Arcade":http://www.penny-arcade.com/comic/
 
-pre. (-> "http://www.penny-arcade.com/comic/" URL. html-resource (select [:.body :img]) first :attrs :src) 
+pre. (-> "http://www.penny-arcade.com/comic/" URL. html-resource 
+  (select [:.body :img]) first :attrs :src) 
 
 
 
