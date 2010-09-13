@@ -6,7 +6,7 @@ Enlive is a library for applying clojure based transformations to html documents
 The basic procedure is that you define a template with rules, each having a CSS like selector which selects certain nodes from a parsed html document, and a directive for applying a transformation to the selected node/s in order to create a new output html document.
 
 The Enlive project is hosted at http://github.com/cgrand/enlive.
-The project is under active development, so check the latest correct branch to work with at the site.
+The project is under active development, so check the latest master branch to work with at the site.
 
 To install...
 
