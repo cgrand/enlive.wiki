@@ -129,12 +129,12 @@ First lets create a function to generate the li items for the ul...
     x=> (defn to-li
          "Given a sequence of items, generate a set of li html list items"
          [itms]
-          (map (fn [a b] {:tag :li :content b}) itms))
+          (map (fn [x] {:tag :li :content x}) itms))
 
 Test that...
 
     x=> (to-li ["one" "two"])
-    [{:tag :li, :attrs nil, :content "one"} {:tag :li, :attrs nil, :content "two"}]
+    ({:tag :li, :attrs nil, :content "one"} {:tag :li, :attrs nil, :content "two"})
 
 Now the deftemplate...
 
