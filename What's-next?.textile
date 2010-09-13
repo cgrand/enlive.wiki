@@ -1,0 +1,35 @@
+h2. Fragment transformations
+
+See this "conversation":http://groups.google.com/group/enlive-clj/browse_thread/thread/9f979c8e3f4ecc99
+
+<pre>
+(deftemplate name src [coll]
+  {[:h2] [:p]} (clone-for [{:keys [heading content]}]
+                 [:h2] (content title)
+                 [:p] (content text))) 
+</pre>
+
+is the enlivened version of:
+
+<pre>
+{% for x in coll %}
+<h2>{{ x.heading }}</h2>
+<p>{{ x.content }}</p>
+{% endfor %] 
+</pre>
+
+
+
+h2. auto/magic/smart/easy templates
+
+The goal is to have data-driven templates. I'm concerned about data injection risks.
+
+I was thinking of something like <code>(deftemplate a-smart-tmpl [data] (inject data keys-whitelist key-to-selectorfn))</code> (last two args being optional).
+
+But David Nolen also has an interesting idea (and prototype) of html-driven smart templates.
+
+
+
+h2. Templates and snippets composition through Ring middlewares
+
+TODO: Write some examples.
