@@ -152,8 +152,10 @@ h1. At a Lower Level
 The selectors are similar to CSS selectors. Refer to the Enlive project site for a table
 showing Enlive's selectors and the equivalent CSS selector.
 
-It's quite useful while developing with Enlive to try things out at a lower level. The @at@ function can be used
+It's quite useful while developing with Enlive to try things out at a lower level. The @at@ and @sniptest@ macros can be used
 for this...
+
+h2. Using @at@
 
     (def t2-nd (first (html-resource "t2.html")))
 
@@ -172,6 +174,14 @@ Now you can use @at@ to experiment with selectors and transformation directives.
      :content ["Sample Header"]} {:tag :div, :attrs {:id "d1"}, :content [{:tag :p, :attrs {:class "d"},
      :content []}]} {:tag :div, :attrs {:id "d2"}, :content [{:tag :ul, :attrs {:class "l"},
      :content ({:tag :li, :attrs nil, :content "one"} {:tag :li, :attrs nil, :content "two"})}]}]}]})
+
+h2. Using @sniptest@
+
+<pre>
+x=> (sniptest "<span>Hello </span>" 
+      [:span] (append "World"))
+"<html><body><span>Hello World</span></body></html>"
+</pre>
 
 h2. Transformation Directives
 
