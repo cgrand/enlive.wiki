@@ -21,4 +21,5 @@ h1. Tutorial
 [[Getting started]]
 
 h1. XML limitations
+
 No support for namespaces.
