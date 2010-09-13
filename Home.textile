@@ -5,7 +5,7 @@ Enlive is an extraction and transformation library for HTML and XML documents wr
 Usual Enlive applications include *screenscraping* and *templating*.
 
 The Enlive approach to templating is *functional* and *decouples design and presentation logic*.
-Each template or template part (snippet) is a plain function thus you can easily compose templates. There is a king of inversion of control here. In most mainstream templating systems, templates drive the presentation logic. Here the presentation logic drives templates.
+Each template or template part (snippet) is a plain function thus you can easily compose templates. There is a kind of inversion of control here. In most mainstream templating systems, templates drive the presentation logic. Here the presentation logic drives templates.
 Templates are backed by _source_ files which are plain HTML (no special tags or attributes, no code). This allows for easy round-tripping with designers or easy theming of your app.
 
 h1. Need help?
@@ -19,3 +19,6 @@ h1. Selectors
 h1. Tutorial
 
 [[Getting started]]
+
+h1. XML limitations
+No support for namespaces.
