@@ -1,25 +1,3 @@
-h2. Fragment transformations
-
-See this "conversation":http://groups.google.com/group/enlive-clj/browse_thread/thread/9f979c8e3f4ecc99
-
-<pre>
-(deftemplate name src [coll]
-  {[:h2] [:p]} (clone-for [{:keys [heading content]}]
-                 [:h2] (content title)
-                 [:p] (content text))) 
-</pre>
-
-is the enlivened version of:
-
-<pre>
-{% for x in coll %}
-<h2>{{ x.heading }}</h2>
-<p>{{ x.content }}</p>
-{% endfor %] 
-</pre>
-
-
-
 h2. auto/magic/smart/easy templates
 
 The goal is to have data-driven templates. I'm concerned about data injection risks.
@@ -42,3 +20,23 @@ Several ideas:
 * make common selector-steps (tag=, id=, has-class) fail faster
 * switch to table-driven automata
 * preselection for static selectors
+
+h2. Fragment transformations (DONE)
+
+See this "conversation":http://groups.google.com/group/enlive-clj/browse_thread/thread/9f979c8e3f4ecc99
+
+<pre>
+(deftemplate name src [coll]
+  {[:h2] [:p]} (clone-for [{:keys [heading content]}]
+                 [:h2] (content title)
+                 [:p] (content text))) 
+</pre>
+
+is the enlivened version of:
+
+<pre>
+{% for x in coll %}
+<h2>{{ x.heading }}</h2>
+<p>{{ x.content }}</p>
+{% endfor %] 
+</pre>
