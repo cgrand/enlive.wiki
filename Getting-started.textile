@@ -85,7 +85,7 @@ x=> (apply str (t1))
 Why did we use (apply str... ?
 
     x=> (t1)
-    ("<" "html" ">" "wargh" "</" "html" ">")
+    ("<html>" "wargh" "</html>")
 
 Just calling the function performs the transformation, but returns a list of tokens which need to be 
 concatenated into the final output string.
