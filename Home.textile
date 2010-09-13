@@ -27,6 +27,14 @@ h1. Need help?
 
 "Google group":http://groups.google.com/group/enlive-clj or mail me if you can't publicly discuss your issues.
 
+
+h1. Install
+
+If you use "Leiningen":http://github.com/technomancy/leiningen, add @[enlive "1.0.0-SNAPSHOT"]@ to your @project.clj@ dependencies. (This won't work with Clojure 1.0.)
+
+If you use Clojure 1.0 (or 1.1 without Leiningen), git clone this repository (or use github's download feature) and add the @src@ directory and @lib/tagsoup-1.2.jar@ to your classpath. Enlive does not require to be compiled.
+
+
 h1. Selectors
 
 Selectors are at the core of Enlive, the file @syntax.html@ at the root of the repository is a comprehensive syntax reference "that can also be browsed online":http://enlive.cgrand.net/syntax.html.
