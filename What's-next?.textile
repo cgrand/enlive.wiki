@@ -33,3 +33,12 @@ But David Nolen also has an interesting idea (and prototype) of html-driven smar
 h2. Templates and snippets composition through Ring middlewares
 
 TODO: Write some examples.
+
+
+h2. Optimizing selectors
+
+Several ideas:
+
+* make common selector-steps (tag=, id=, has-class) fail faster
+* switch to table-driven automata
+* preselection for static selectors
