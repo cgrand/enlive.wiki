@@ -34,10 +34,10 @@ Lets start with a simple example. Say we have a file t1.html containing...
 Exploring what we can do from the repl - start your repl making sure the classpath includes clojure.jar, clojure-contrib.jar, enlive/src, envlive/lib/tagsoup-1.2.jar. Then set your namespace as follows...
 
 <pre>
-    user=> (ns x (:refer-clojure :exclude [empty complement]) (:use net.cgrand.enlive-html))
+    user=> (ns x (:use net.cgrand.enlive-html))
 </pre>
 
-This excludes the clojure/core versions of empty and complement (enlive has it's own versions), loads enlive-html and sets the ns to x. So, x now contains clojure/core and enlive. 
+This loads enlive-html and sets the ns to x. So, x now contains clojure/core and enlive. 
 
 <pre>
     x=> (html-resource "t1.html")
