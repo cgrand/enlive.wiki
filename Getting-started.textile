@@ -181,7 +181,7 @@ Now you can use @at@ to experiment with selectors and transformation directives.
 h2. Using @sniptest@
 
 <pre>
-x=> (sniptest "<span>Hello </span>" 
+x=> (sniptest "<html><body><span>Hello </span>" 
       [:span] (append "World"))
 "<html><body><span>Hello World</span></body></html>"
 </pre>
