@@ -113,6 +113,7 @@ First we need a more elaborate html file (t2.html)...
     </div>
     <div id="d2">
       <ul class="l">
+        <li>an item</li>
       </ul>
     </div>
   </body>
@@ -127,25 +128,13 @@ Our goal is to create a Clojure program which will transform this html by...
 
  * Adding some items to the ul in div#d2
 
-First lets create a function to generate the li items for the ul...
-
-    x=> (defn to-li
-         "Given a sequence of items, generate a set of li html list items"
-         [itms]
-          (map (fn [x] {:tag :li :content x}) itms))
-
-Test that...
-
-    x=> (to-li ["one" "two"])
-    ({:tag :li, :content "one"} {:tag :li, :content "two"})
-
 Now the deftemplate...
 
 <pre>
 x=> (deftemplate t2 "t2.html" [hdr para-txt li-itms]
       [:h1] (content hdr)
       [:div#:d1 :p] (content para-txt)
-      [:div :ul.l] (content (to-li li-itms)))
+      [:div :ul.l :li] (clone-for [item li-itms] (content item)))
 
 x=> (apply str (t2 "Second Enlive App" "Some paragraph stuff" ["one" "two" "three"]))
 "<html><body><h1>Second Enlive App</h1><div id=\"d1\"><p class=\"d\">Some paragraph stuff</p></div><div id=\"d2\">
