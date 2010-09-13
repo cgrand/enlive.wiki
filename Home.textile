@@ -2,7 +2,7 @@ h1. What is Enlive?
 
 Enlive is an extraction and transformation library for HTML and XML documents written in Clojure. It uses CSS-like selectors.
 
-Usual Enlive applications include *screenscraping* and *templating*.
+Usual Enlive applications include *templating* and *screenscraping*.
 
 The Enlive approach to templating is *functional* and *decouples design and presentation logic*.
 Each template or template part (snippet) is a plain function thus you can easily compose templates. There is a kind of inversion of control here. In most mainstream templating systems, templates drive the presentation logic. Here the presentation logic drives templates.
