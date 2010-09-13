@@ -51,6 +51,10 @@ h1. Resources
 
 @html-resource@ uses "Tagsoup":http://www.ccil.org/~cowan/XML/tagsoup/ to parse the resource, @xml-resource@ uses the default SAX parser.
 
+Note that both @html-resource@ and @xml-resource@ return their argument when it is already a collection of nodes.
+
+@deftemplate@, @defsnippet@, @template@ and @snippet@ implicitly wrap  their source argument in a @html-resource@ call. This means that *if you specify your resources as strings they will be searched on the classpath*.
+
 h1. Tutorial
 
 [[Getting started]]
