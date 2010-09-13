@@ -1,1 +1,3 @@
-Welcome to the enlive wiki!
+Welcome to the Enlive wiki!
+
+[[Getting started]]
