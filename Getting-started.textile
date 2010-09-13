@@ -133,7 +133,7 @@ Now the deftemplate...
 <pre>
 x=> (deftemplate t2 "t2.html" [hdr para-txt li-itms]
       [:h1] (content hdr)
-      [:div#:d1 :p] (content para-txt)
+      [:div#d1 :p] (content para-txt)
       [:div :ul.l :li] (clone-for [item li-itms] (content item)))
 
 x=> (apply str (t2 "Second Enlive App" "Some paragraph stuff" ["one" "two" "three"]))
