@@ -120,8 +120,11 @@ First we need a more elaborate html file (t2.html)...
 </pre>
 
 Our goal is to create a Clojure program which will transform this html by...
+
  * Replacing the sample header
+
  * Adding a paragraph to div#d1
+
  * Adding some items to the ul in div#d2
 
 First lets create a function to generate the li items for the ul...
