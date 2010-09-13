@@ -10,7 +10,9 @@ The project is under active development, so check the latest correct branch to w
 
 To install...
 
+<pre>
     git clone git://github.com/cgrand/enlive.git
+</pre>
 
 The src directory and lib/tagsoup-1.2.jar are needed on your classpath to use Enlive.
 
@@ -31,12 +33,16 @@ Lets start with a simple example. Say we have a file t1.html containing...
 
 Exploring what we can do from the repl - start your repl making sure the classpath includes clojure.jar, clojure-contrib.jar, enlive/src, envlive/lib/tagsoup-1.2.jar. Then set your namespace as follows...
 
+<pre>
     user=> (ns x (:refer-clojure :exclude [empty complement]) (:use net.cgrand.enlive-html))
+</pre>
 
 This excludes the clojure/core versions of empty and complement (enlive has it's own versions), loads enlive-html and sets the ns to x. So, x now contains clojure/core and enlive. 
 
+<pre>
     x=> (html-resource "t1.html")
     ({:tag :html, :attrs nil, :content [{:tag :body, :attrs nil, :content [{:tag :h1, :attrs nil, :content nil}]}]})
+</pre>
 
 From this we see that the html source is parsed from the file into a hash map of nodes representing the structure of the document. Note that html-resource allows you to load source from files, classpath resources, input streams, readers, URL's etc. Check the source for details.
 
@@ -53,12 +59,16 @@ h2. Defining Enlive Clojure Templates
 
 Next step is to define a template that will be used to transform the html source...
 
-    x=> (deftemplate t1 "t1.html" [] [:html] (content "wargh"))
+<pre>
+x=> (deftemplate t1 "t1.html" [] [:html] (content "wargh"))
+</pre>
 
 This says define a template called t1 which transforms source file "t1.html". We won't pass any parameters at this stage (hence @[]@). This is followed by the rules for transformation. These comprise one or more selector/directive pairs. In this case, select a node with the tag :html (from the parsed tree described above) and replace it's content with "wargh".
 
-    x=> t1
-    #<core$comp__3776$fn__3778 clojure.core$comp__3776$fn__3778@e73e0>
+<pre>
+x=> t1
+#<core$comp__3776$fn__3778 clojure.core$comp__3776$fn__3778@e73e0>
+</pre>
 
 So, t1 has been defined (compiled) as a function
 
@@ -73,8 +83,10 @@ x=> (apply str (t1))
 
 Why did we use (apply str... ?
 
-    x=> (t1)
-    ("<html>" "wargh" "</html>")
+<pre>
+x=> (t1)
+("<html>" "wargh" "</html>")
+</pre>
 
 Just calling the function performs the transformation, but returns a list of tokens which need to be concatenated into the final output string.
 
@@ -142,23 +154,29 @@ It's quite useful while developing with Enlive to try things out at a lower leve
 
 h2. Using @at@
 
+<pre>
     (def t2-nd (first (html-resource "t2.html")))
+</pre>
 
 That just loads the html and t2-nd now contains the parsed node...
 
+<pre>
     x=> t2-nd
     {:tag :html, :attrs nil, :content [{:tag :body, :attrs nil, :content [{:tag :h1, :attrs nil, 
      :content ["Sample Header"]} {:tag :div, :attrs {:id "d1"}, :content [{:tag :p, :attrs {
      :class "d"}, :content nil}]} {:tag :div, :attrs {:id "d2"}, :content [{:tag :ul, :attrs {:class "l"},
      :content nil}]}]}]}
+</pre>
 
 Now you can use @at@ to experiment with selectors and transformation directives...
 
+<pre>
     x=> (at t2-nd [:div :ul.l] (content (to-li ["one" "two"])))
     ({:tag :html, :attrs nil, :content [{:tag :body, :attrs nil, :content [{:tag :h1, :attrs nil,
      :content ["Sample Header"]} {:tag :div, :attrs {:id "d1"}, :content [{:tag :p, :attrs {:class "d"},
      :content []}]} {:tag :div, :attrs {:id "d2"}, :content [{:tag :ul, :attrs {:class "l"},
      :content ({:tag :li, :attrs nil, :content "one"} {:tag :li, :attrs nil, :content "two"})}]}]}]})
+</pre>
 
 h2. Using @sniptest@
 
@@ -174,19 +192,23 @@ So, every rule has a selector on the left and a transformation directive on the 
 
 Here's an example...
 
+<pre>
     x=> (at t2-nd [:div :ul.l] (fn [nd] (prn nd) {:tag :huh :attrs {:wah "foo"} :content nil}))
     ({:tag :ul, :attrs {:class "l"}, :content []}
      {:tag :html, :attrs nil, :content [{:tag :body, :attrs nil, :content [{:tag :h1, :attrs nil, :content ["Sample Header"]} {:tag :div, :attrs {:id "d1"}, :content [{:tag :p, :attrs {:class "d"}, :content []}]} {:tag :div, :attrs {:id "d2"}, :content [{:tag :huh, :attrs {:wah "foo"}, :content nil}]}]}]})
+</pre>
 
 There we're just printing out the selected node, but you could use it in applying the transformation. We're returning the replacement node as a :huh tag with a :wah attribute with value "foo".
 
 All that @(content x)@ does is define a function that assocs x into the :content of the passed node.
 Here's it's definition...
 
+<pre>
     (defn content
      "Replaces the content of the node. Values can be nodes or nested collection of nodes." 
      [& values]
       #(assoc % :content (flatten values)))
+</pre>
 
 There are a number of other transformation helper functions in addition to content - @wrap@, @set-attr@, @remove-attr@, etc. Check the source for more info.
 
