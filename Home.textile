@@ -8,6 +8,20 @@ The Enlive approach to templating is *functional* and *decouples design and pres
 Each template or template part (snippet) is a plain function thus you can easily compose templates. There is a kind of inversion of control here. In most mainstream templating systems, templates drive the presentation logic. Here the presentation logic drives templates.
 Templates are backed by _source_ files which are plain HTML (no special tags or attributes, no code). This allows for easy round-tripping with designers or easy theming of your app.
 
+h2. Screenscraping examples
+
+Namespace declaration, import and dependencies:
+
+pre. (ns screenscraping
+  (:use net.cgrand.enlive-html)
+  (:import java.net.URL))
+
+Retrieve the url of the latest "Penny Arcade":http://www.penny-arcade.com/comic/
+
+pre. (-> "http://www.penny-arcade.com/comic/" URL. html-resource (select [:.body :img]) first :attrs :src) 
+
+
+
 h1. Need help?
 
 "Google group":http://groups.google.com/group/enlive-clj or mail me if you can't publicly discuss your issues.
