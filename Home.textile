@@ -18,7 +18,7 @@ Selectors are at the core of Enlive, the file @syntax.html@ at the root of the r
 
 Enlive selectors are simply CSS selectors written in Clojure. A selector is *always surrounded by square brackets*: CSS @div@ is written @[:div]@. @span.bar a#foo@ becomes @[:span.bar :a#foo]@.
 
-A trickiest to translate CSS selector is @a[href]@ which is @[[:a (attr? :href)]]@ with Enlive. No it's not a typo, there are two pairs of square brackets. The outer one is the mandatory one (see above paragraph) and the inner one denotes intersection (aka *and*).
+A trickiest to translate CSS selector is @a[href]@ which is @[[:a (attr? :href)]​]@ with Enlive. No it's not a typo, there are two pairs of square brackets. The outer one is the mandatory one (see above paragraph) and the inner one denotes intersection (aka *and*).
 
 h1. Tutorial
 
