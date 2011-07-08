@@ -1,0 +1,31 @@
+This is HTML used in [[Table and layout tutorial, part 2: resources and selectors]].
+
+```clojure
+
+<form action="/herd-changes" method="post">
+    <table>
+        
+        <tr class="per_animal_row">
+            <td>
+                <input type="text" class="true-name" name="true-name"/>
+            </td>
+            <td>
+                <select class="species" name="species">
+                <option selected="selected">Bovine</option>
+                <option>Equine</option>
+                </select>
+            </td>
+            <td>
+                <input type="text" class="extra-display-info" name="extra-display-info"/>
+            </td>
+        </tr>
+
+        <tr>
+          <td colspan="3" style="text-align: center">
+            <input type="submit" value="Make the Change"/>
+          </td>
+        </tr>
+    </table>
+
+</form>
+```
