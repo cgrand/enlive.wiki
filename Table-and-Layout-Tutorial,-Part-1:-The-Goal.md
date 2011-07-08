@@ -72,3 +72,4 @@ Here, in particular, are the transformations I want to make:
   The form we'll generate goes in place of the `--content--`, and a few lines of jQuery code are added within the `--jquery--` `script` tag. 
 
 
+[[Table and Layout Tutorial, Part 2: Resources and Selectors]]
