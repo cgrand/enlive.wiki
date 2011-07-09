@@ -1,3 +1,5 @@
+*Unfinished*
+
 [[Table and Layout Tutorial, Part 1: The Goal]]
 
 [[Table and Layout Tutorial, Part 2: Resources and Selectors]]
@@ -149,9 +151,93 @@ $('input.true-name').first().focus();if (a < b) foo();
 ...
 ```
 
-
-## `at`
-
+## at
 
 We now have the tools to transform the [[tutorial layout HTML]] nodes into their final form: first, substitute the page contents, then add the jQuery code:
+
+```clojure
+jcrit.server=> (pprint (-> layout
+                           (transform [:#wrapper] (content page-content))
+                           (transform [:#jquery-code] 
+                                      (content "\njQuery(function() { \n"
+                                               jquery-content
+                                               "\n});\n"))))
+({:tag :html,
+ ...
+     {:tag :script,
+      :attrs {:type "text/javascript", :id "jquery-code"},
+      :content
+      ("\njQuery(function() { \n"
+       "$('input.true-name').first().focus();"
+       "if (a < b) foo();"
+       "\n});\n")}
+  ...
+     {:tag :div,
+      :attrs {:id "wrapper"},
+      :content ({:tag :p, :content ("Hi, mom!")})}
+     "\n")}
+   "\n\n")})
+```
+
+That works, but it's not wildly appealing. This looks better:
+
+```clojure
+jcrit.server=> (pprint
+                 (at layout 
+                     [:#wrapper] 
+                     (content page-content)
+
+                     [:#jquery-code]
+                     (content "\njQuery(function() { \n"
+                              jquery-content
+                              "\n});")))
+({:tag :html,
+  ...
+     {:tag :script,
+      :attrs {:type "text/javascript", :id "jquery-code"},
+      :content
+      ("\njQuery(function() { \n"
+       "$('input.true-name').first().focus();"
+       "if (a < b) foo();"
+       "\n});")}
+  ...
+     {:tag :div,
+      :attrs {:id "wrapper"},
+      :content ({:tag :p, :content ("Hi, mom!")})}
+     "\n")}
+   "\n\n")})
+```
+
+Note: you're probably not supposed to assume that the transformations will be made in a particular order.
+
+# Other transformations 
+
+The original [[tutorial layout HTML]] had an important comment inside the wrapper `<div>`:
+
+```html
+    <div id="wrapper">
+       <!--body-->
+    </div>
+```
+
+We replaced it, doubtless leaving anyone viewing the final page's source completely bewildered. How could we retain it? With **append**:
+
+jcrit.server=> (pprint 
+                 (transform layout [:#wrapper] 
+                            (append page-content)))
+({:tag :html,
+     {:tag :div,
+      :attrs {:id "wrapper"},
+      :content
+      ("\n       "
+       {:type :comment, :data "body"}   ; <<== Still there.
+       "\n    "
+       {:tag :p, :content ("Hi, mom!")})}
+     "\n")}
+   "\n\n")})
+```
+
+
+
+We can now write a function that does all the work of transforming the [[tutorial layout HTML]] into a useful string. It would look like this:
 
