@@ -116,11 +116,11 @@ jcrit.server=> (pprint (select herd [(attr= :type "text")]))
 Similarly, we could select any `<option>` tag whose `selected` attribute is `"selected"`, we'd type the following... or would we?
 
 ```clojure
-jcrit.server=> (pprint (select herd [:option (attr= :type "text")]))
+jcrit.server=> (pprint (select herd [:option (attr= :selected "selected")]))
 ()
 ```
 
-We get nothing because that selector means "Narrow the scope to `<option>` tags. Within that scope, locate any tag whose `type` attribute is `'text'`". The way concatenation means scope-narrowing is perhaps clearer if we ask for all `<input>` tags *within* a `<tr>` tag whose class is `per_animal_row`. If you look at the [[tutorial herd HTML]], that would exclude the submit button at the end of the `<table>`. Our query would look like this:
+We get nothing because that selector means "Narrow the scope to `<option>` tags. Within that scope, locate any tag whose `selected` attribute is `'selected'`". The way concatenation means scope-narrowing is perhaps clearer if we ask for all `<input>` tags *within* a `<tr>` tag whose class is `per_animal_row`. If you look at the [[tutorial herd HTML]], that would exclude the submit button at the end of the `<table>`. Our query would look like this:
 
 ```clojure
 jcrit.server=> (pprint (select herd [:tr.per_animal_row :input]))
@@ -135,7 +135,7 @@ jcrit.server=> (pprint (select herd [:tr.per_animal_row :input]))
   :content nil})
 ```
 
-If we want to select subtrees where the tag is `<option>` *and* the `type` attribute is `"text"`, we have to enclose the two selectors in *another* pair of square brackets to indicate *and*:
+If we want to select subtrees where the tag is `<option>` *and* the `selected` attribute is `"selected"`, we have to enclose the two selectors in *another* pair of square brackets to indicate *and*:
 
 ```clojure
 jcrit.server=> (pprint (select herd [[:option (attr= :selected "selected")]]))
