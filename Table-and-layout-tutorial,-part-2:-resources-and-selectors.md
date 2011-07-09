@@ -158,3 +158,5 @@ jcrit.server=> (pprint (select herd [#{:select (attr= :selected "selected")}]))
 ```
 
 I haven't covered all of Enlive's selector variants, but this is enough for us to reach our [[goal|Table and Layout Tutorial, Part 1: The Goal]].
+
+[[Table and Layout Tutorial, Part 3: Transformations]]
