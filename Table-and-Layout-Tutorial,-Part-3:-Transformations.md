@@ -4,7 +4,7 @@
 
 (Comments to [Brian Marick](https://github.com/marick), please.)
 
-In this part, you'll learn how to **transform** one tree structure of Enlive nodes into another. We'll start with the nodes from the [[tutorial layout HTML]]. We'll concentrate on this part of the tree:
+In this part, you'll learn how to **transform** one tree structure of Enlive nodes into another. We'll start with the nodes from the [[tutorial layout HTML]]. We'll start with this part of the tree:
 
 ```clojure
 jcrit.server=> (pprint (select layout [:div#wrapper]))
@@ -13,7 +13,7 @@ jcrit.server=> (pprint (select layout [:div#wrapper]))
   :content ("\n       " {:type :comment, :data "body"} "\n    ")})
 ```
 
-To start with, let's do the identity transformation:
+Let's start with the identity transformation:
 
 ```clojure
 jcrit.server=> (pprint (transform layout [:div#wrapper] identity))
@@ -34,25 +34,24 @@ jcrit.server=> (pprint (transform layout [:div#wrapper] identity))
 
 `transform` takes three arguments. The first is an entire tree or sequence of trees. The second is a selector that picks some subtrees to transform. The final is a function that takes a subtree and returns a new one. Notice that the return value is the entire transformed input, not merely the transformed subtrees.
 
-To start, let's assume the content we want to insert is this set of nodes:
+As a next step, let's assume some earlier use of `html-resource` gave us this list of nodes:
 
 ```clojure
-jcrit.server=>  (def page-content {:tag :p, :content "Hi, mom!"})
+(def page-content '({:tag :p, :content ("Hi, mom!")}))
 ```
 
-Here's a `transform` that does the job:
+Here's a `transform` that inserts that into the nodes derived from the [[tutorial layout HTML]], putting it inside the `<div id="wrapper">`:
 
 ```clojure
-
 jcrit.server=> (pprint (transform layout
-                                  [:#wrapper]
+                                  [:div#wrapper]
                                   (fn [tag-node]
                                     (assoc tag-node :content page-content))))
 ({:tag :html,
  ...
      {:tag :div,
       :attrs {:id "wrapper"},
-      :content {:tag :p, :content "Hi, mom!"}}
+      :content ({:tag :p, :content ("Hi, mom!")})}
      "\n")}
    "\n\n")})
 ```
@@ -67,53 +66,92 @@ jcrit.server=> (pprint (transform layout
  ...
      {:tag :div,
       :attrs {:id "wrapper"},
-      :content ({:tag :p, :content "Hi, mom!"})}
+      :content ({:tag :p, :content ("Hi, mom!")})}
      "\n")}
    "\n\n")})
 ```
 
-Notice a slight difference: our new `page-content` is wrapped in a sequential. For your convenience, Enlive treats singletons and sequentials the same way, which (internally) means converting singletons to sequentials. It also flattens trees for you. Consider this alternate use of `content`:
+It's the same result.
+
+You can give multiple arguments to `content`. Moreover, if any of the arguments has been wrapped up in a sequential, you needn't bother unwrapping them: 
 
 ```clojure
 jcrit.server=> (pprint (transform layout 
                                   [:#wrapper] 
-                                  (content page-content 
-                                           page-content
-                                           (list page-content))))
+                                  (content "\n" 
+                                           [[[page-content]]]  ; <== wrapped
+                                           "\n"
+                                           page-content)))
      ...
      {:tag :div,
       :attrs {:id "wrapper"},
       :content
-      ({:tag :p, :content "Hi, mom!"}
-       {:tag :p, :content "Hi, mom!"}
-       {:tag :p, :content "Hi, mom!"})} ; Look, ma, no nesting!
-     "\n")}
-   "\n\n")})
+      ("\n"
+       {:tag :p, :content ("Hi, mom!")}  ; <== unwrapped
+       "\n"
+       {:tag :p, :content ("Hi, mom!")})}
+     ...
 ```
 
-We also need to accept some Javascript code (expressed as strings) and insert it in the appropriate `<script>` tag, wrapped inside the jQuery wrapper that runs that code after the DOM is loaded. I'll indulge in my pickiness about formatting and use this function to create a nice string:
+The [[tutorial layout HTML]] has a `<script id="jquery-code">` tag that should be transformed to contain a particular page's jQuery code. That code's provided as a vector of strings:
 
 ```clojure
-jcrit.server=> (defn jquery-wrap [& lines]
-                  (cl-format nil "~%jQuery(function() {~%~{  ~A~%~}});~%" lines))
-#'jcrit.server/jquery-wrap
-jcrit.server=> (println (jquery-wrap "foo();" "bar();"))
-
-jQuery(function() {
-  foo();
-  bar();
-});
-```
+(def jquery-content ["$('input.true-name').first().focus();"
+                     "if (a < b) foo();"])
+```                      
 
 To insert it into the right place, this suffices:
 ```clojure
-(pprint (transform layout [:script#jquery-code]
-                                  (content (jquery-wrap "if (a < b) foo();"))))
+jcrit.server=> (pprint (transform layout [:script#jquery-code]
+                                  (content "\njQuery(function() { \n"
+                                           jquery-content
+                                           "\n});\n")))
    ...
      {:tag :script,
       :attrs {:type "text/javascript", :id "jquery-code"},
-      :content ("\njQuery(function() {\n  if (a < b) foo();\n});\n")}
+      :content
+      ("\njQuery(function() { \n"
+       "$('input.true-name').first().focus();"
+       "if (a < b) foo();"
+       "\n});\n")}
      "\n")}
+   ...
 ```
 
 Notice that the string input is not subject to HTML escapes. (The `<` stays an `<`; it doesn't become an `&lt`.)
+
+## emit*
+
+The previous sentence doesn't really provide the right assurance about HTML escapes. `transform` produces a huge pile of nodes---how do we know escaping doesn't happen after those nodes are converted into the string that'll be sent to the browser in an HTML Response? 
+
+Nodes are converted to strings with `emit*`. Note: *strings*; the output is a sequence of strings, not a single joined string. So here's the way to see the final result:
+
+```clojure
+jcrit.server=> (def transformed (transform layout 
+                                           [:script#jquery-code]
+                                           (content "\njQuery(function() { \n"
+                                                    jquery-content
+                                                    "\n});\n")))
+#'jcrit.server/transformed
+jcrit.server=> (print (apply str (emit* transformed)))
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Critter4Us</title>
+    <link type="text/css" rel="stylesheet" href="/css/reset.css" />
+    <script type="text/javascript" src="/js/jquery.js"></script>
+    <script type="text/javascript" src="/js/c4.js"></script>
+    <script type="text/javascript" id="jquery-code">
+jQuery(function() { 
+$('input.true-name').first().focus();if (a < b) foo();
+});
+</script>
+...
+```
+
+
+## `at`
+
+
+We now have the tools to transform the [[tutorial layout HTML]] nodes into their final form: first, substitute the page contents, then add the jQuery code:
+
