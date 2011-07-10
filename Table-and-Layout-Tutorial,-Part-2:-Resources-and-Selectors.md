@@ -157,6 +157,10 @@ jcrit.server=> (pprint (select herd [#{:select (attr= :selected "selected")}]))
  {:tag :option, :attrs {:selected "selected"}, :content ("Bovine")})
 ```
 
-I haven't covered all of Enlive's selector variants, but this is enough for us to reach our [[goal|Table and Layout Tutorial, Part 1: The Goal]].
+I haven't covered all of Enlive's selector variants, but this is enough for us to reach our [[goal|Table and Layout Tutorial, Part 1: The Goal]]. You can find all the details [here](http://cgrand.github.com/enlive/syntax.html).
+
+*It wouldn't hurt to have more selector examples, since the selector syntax page introduces a new idea, the state machine, and is also pretty terse.*
+
+
 
 [[Table and Layout Tutorial, Part 3: Transformations]]
