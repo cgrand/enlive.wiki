@@ -109,6 +109,62 @@ jcrit.server=> (pprint
 
 ## Nested selections with group-for
 
+We know how to modify-while-duplicating selected nodes, but that's not the problem we're trying to solve. We want to modify nodes *below* the duplicated nodes. That is, we want to duplicate a `<tr>` but modify the `<td>` nodes beneath it. 
+
+That sounds familiar. In [[Part 3|Table and Layout Tutorial, Part 3: Simple Transformations]], you saw how `at` could be used to scope a set of transformations underneath some selected nodes:
+
+```clojure
+                 (at selected-nodes 
+                     [:#wrapper] 
+                     (content page-content)
+
+                     [:#jquery-code]
+                     (content "\njQuery(function() { \n"
+                              jquery-content
+                              "\n});")))
+```
+
+If you give more than one argument to `group-for`, it accepts a similar syntax:
+
+```clojure
+jcrit.server=> (defn new-name [index base-name]
+                  (cl-format nil "animal~A[~A]" index base-name))
+#'jcrit.server/new-name
+jcrit.server=> (pprint 
+                  (transform herd [:tr.per_animal_row]  
+                             (clone-for [i (range 4)] 
+                                [:input.true-name]
+                                (set-attr :name (new-name i "true-name"))
+
+                                [:select.species]
+                                (set-attr :name (new-name i "species"))
+
+                                [:input.extra-display-info]
+                                (set-attr :name (new-name i "extra-display-info")))))
+({:tag :html,
+ ...
+         {:tag :tr,
+          :attrs {:class "per_animal_row"},
+          :content
+          ("\n            "
+           {:tag :td,
+             {:tag :input,
+              {:name "animal0[true-name]",
+               :class "true-name",
+           {:tag :td,
+             {:tag :select,
+              :attrs {:name "animal0[species]", :class "species"},
+           {:tag :td,
+             {:tag :input,
+              {:name "animal0[extra-display-info]",
+         {:tag :tr,
+          :attrs {:class "per_animal_row"},
+           {:tag :td,
+             {:tag :input,
+              :attrs
+              {:name "animal1[true-name]",
+```
+
 ## The generic transformation function
 
 ## Grabbing hold of the selected nodes
