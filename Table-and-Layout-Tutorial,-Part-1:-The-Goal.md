@@ -1,3 +1,9 @@
+Part 1: The Goal  
+[[Part 2: Resources and Selectors|Table and Layout Tutorial, Part 2: Resources and Selectors]]  
+[[Part 3: Simple Transformations|Table and Layout Tutorial, Part 3: Simple Transformations]]  
+[[Part 4: Duplicating Elements and Nested Transformations|Table and Layout Tutorial, Part 4: Duplicating Elements and Nested Transformations]]  
+[[Part 5: Frozen Transformations, Including Snippets and Templates|Table and Layout Tutorial, Part 5: Frozen Transformations]]  
+
 (Comments to [Brian Marick](https://github.com/marick), please.)
 
 Critter4Us is a webapp used to reserve animals for labs and demonstrations at the [University of Illinois College of Veterinary Medicine](http://vetmed.illinois.edu/aacup/)</a>. I've decided to rewrite it in Clojure. I'm using [Noir]("http://www.webnoir.org/") as the base framework. Because I'm using jQuery, I find Enlive attractive: they both share the metaphor of CSS selectors, and they both want you to keep code separate from the objects it's working on.
