@@ -97,25 +97,25 @@ jcrit.server=> (pprint (transform layout
      ...
 ```
 
-The [[tutorial layout HTML]] has a `<script id="jquery-code">` tag that should be transformed to contain a particular page's jQuery code. That code's provided as a vector of strings:
+The [[tutorial layout HTML]] has a `<script id="jquery_code">` tag that should be transformed to contain a particular page's jQuery code. That code's provided as a vector of strings:
 
 ```clojure
-(def jquery-content ["$('input.true-name').first().focus();"
+(def jquery-content ["$('input.true_name').first().focus();"
                      "if (a < b) foo();"])
 ```                      
 
 To insert it into the right place, this suffices:
 ```clojure
-jcrit.server=> (pprint (transform layout [:script#jquery-code]
+jcrit.server=> (pprint (transform layout [:script#jquery_code]
                                   (content "\njQuery(function() { \n"
                                            jquery-content
                                            "\n});\n")))
    ...
      {:tag :script,
-      :attrs {:type "text/javascript", :id "jquery-code"},
+      :attrs {:type "text/javascript", :id "jquery_code"},
       :content
       ("\njQuery(function() { \n"
-       "$('input.true-name').first().focus();"
+       "$('input.true_name').first().focus();"
        "if (a < b) foo();"
        "\n});\n")}
      "\n")}
@@ -132,7 +132,7 @@ Nodes are converted to strings with `emit*`. Note: *strings*; the output is a se
 
 ```clojure
 jcrit.server=> (def transformed (transform layout 
-                                           [:script#jquery-code]
+                                           [:script#jquery_code]
                                            (content "\njQuery(function() { \n"
                                                     jquery-content
                                                     "\n});\n")))
@@ -145,9 +145,9 @@ jcrit.server=> (print (apply str (emit* transformed)))
     <link type="text/css" rel="stylesheet" href="/css/reset.css" />
     <script type="text/javascript" src="/js/jquery.js"></script>
     <script type="text/javascript" src="/js/c4.js"></script>
-    <script type="text/javascript" id="jquery-code">
+    <script type="text/javascript" id="jquery_code">
 jQuery(function() { 
-$('input.true-name').first().focus();if (a < b) foo();
+$('input.true_name').first().focus();if (a < b) foo();
 });
 </script>
 ...
@@ -160,17 +160,17 @@ We now have the tools to transform the [[tutorial layout HTML]] nodes into their
 ```clojure
 jcrit.server=> (pprint (-> layout
                            (transform [:#wrapper] (content page-content))
-                           (transform [:#jquery-code] 
+                           (transform [:#jquery_code] 
                                       (content "\njQuery(function() { \n"
                                                jquery-content
                                                "\n});\n"))))
 ({:tag :html,
  ...
      {:tag :script,
-      :attrs {:type "text/javascript", :id "jquery-code"},
+      :attrs {:type "text/javascript", :id "jquery_code"},
       :content
       ("\njQuery(function() { \n"
-       "$('input.true-name').first().focus();"
+       "$('input.true_name').first().focus();"
        "if (a < b) foo();"
        "\n});\n")}
   ...
@@ -189,17 +189,17 @@ jcrit.server=> (pprint
                      [:#wrapper] 
                      (content page-content)
 
-                     [:#jquery-code]
+                     [:#jquery_code]
                      (content "\njQuery(function() { \n"
                               jquery-content
                               "\n});")))
 ({:tag :html,
   ...
      {:tag :script,
-      :attrs {:type "text/javascript", :id "jquery-code"},
+      :attrs {:type "text/javascript", :id "jquery_code"},
       :content
       ("\njQuery(function() { \n"
-       "$('input.true-name').first().focus();"
+       "$('input.true_name').first().focus();"
        "if (a < b) foo();"
        "\n});")}
   ...
@@ -364,9 +364,9 @@ jcrit.server=> (println
     <link type="text/css" rel="stylesheet" href="/css/reset.css" />
     <script type="text/javascript" src="/js/jquery.js"></script>
     <script type="text/javascript" src="/js/c4.js"></script>
-    <script type="text/javascript" id="jquery-code">
+    <script type="text/javascript" id="jquery_code">
 jQuery(function() { 
-$('input.true-name').first().focus();if (a < b) foo();  ;; <<<====
+$('input.true_name').first().focus();if (a < b) foo();  ;; <<<====
 });</script>
 </head>
 <body>
