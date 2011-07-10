@@ -13,14 +13,14 @@ We'll now work on the [[tutorial herd HTML]]. Within it are `<tr>` elements like
 ```html
         <tr class="per_animal_row">
             <td>
-                <input type="text" class="true-name" name="true-name"/>
+                <input type="text" class="true_name" name="true_name"/>
             </td>
             <!--two more td elements-->
         </tr>
 </form>
 ```
 
-We want to replace that with N copies, with each copy transformed so that all the `<td>` element `name` attributes have been replaced with animal*N*[*original-value*]. (So the first `<td>` in the first `<tr>` would have `name=animal0["true-name"]`.
+We want to replace that with N copies, with each copy transformed so that all the `<td>` element `name` attributes have been replaced with animal*N*[*original-value*]. (So the first `<td>` in the first `<tr>` would have `name=animal0["true_name"]`.
 
 ## Duplicating elements with clone-for
 To duplicate elements, you use the `clone-for` transformation. It starts out looking like the ordinary `for` list comprehension:
@@ -118,7 +118,7 @@ That sounds familiar. In [[Part 3|Table and Layout Tutorial, Part 3: Simple Tran
                      [:#wrapper] 
                      (content page-content)
 
-                     [:#jquery-code]
+                     [:#jquery_code]
                      (content "\njQuery(function() { \n"
                               jquery-content
                               "\n});")))
@@ -133,14 +133,14 @@ jcrit.server=> (defn new-name [index base-name]
 jcrit.server=> (pprint 
                   (transform herd [:tr.per_animal_row]  
                              (clone-for [i (range 4)] 
-                                [:input.true-name]
-                                (set-attr :name (new-name i "true-name"))
+                                [:input.true_name]
+                                (set-attr :name (new-name i "true_name"))
 
                                 [:select.species]
                                 (set-attr :name (new-name i "species"))
 
-                                [:input.extra-display-info]
-                                (set-attr :name (new-name i "extra-display-info")))))
+                                [:input.extra_display_info]
+                                (set-attr :name (new-name i "extra_display_info")))))
 ({:tag :html,
  ...
          {:tag :tr,
@@ -149,20 +149,20 @@ jcrit.server=> (pprint
           ("\n            "
            {:tag :td,
              {:tag :input,
-              {:name "animal0[true-name]",
-               :class "true-name",
+              {:name "animal0[true_name]",
+               :class "true_name",
            {:tag :td,
              {:tag :select,
               :attrs {:name "animal0[species]", :class "species"},
            {:tag :td,
              {:tag :input,
-              {:name "animal0[extra-display-info]",
+              {:name "animal0[extra_display_info]",
          {:tag :tr,
           :attrs {:class "per_animal_row"},
            {:tag :td,
              {:tag :input,
               :attrs
-              {:name "animal1[true-name]",
+              {:name "animal1[true_name]",
 ```
 
 ## The generic transformation function
