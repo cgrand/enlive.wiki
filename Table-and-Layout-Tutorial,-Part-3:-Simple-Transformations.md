@@ -210,9 +210,9 @@ jcrit.server=> (pprint
    "\n\n")})
 ```
 
-Note: you're probably not supposed to assume that the transformations will be made in a particular order.
+Note: Don't assume the transformations will be made in a particular order.
 
-# Other transformations 
+# Other content transformations 
 
 The original [[tutorial layout HTML]] had an important comment inside the wrapper `<div>`:
 
@@ -222,8 +222,9 @@ The original [[tutorial layout HTML]] had an important comment inside the wrappe
     </div>
 ```
 
-We replaced it, doubtless leaving anyone viewing the final page's source completely bewildered. How could we retain it? With **append**:
+We replaced it. How could we retain it? With `append`:
 
+```clojure
 jcrit.server=> (pprint 
                  (transform layout [:#wrapper] 
                             (append page-content)))
@@ -239,8 +240,142 @@ jcrit.server=> (pprint
    "\n\n")})
 ```
 
+`append` adds to the end of the selected element's content. `prepend` adds to the beginning. 
+
+(Note: I'm not trying to document all the transformations. See the [core documentation](https://github.com/cgrand/enlive#readme) for the complete list. Alternately, look in the source. By the end of this tutorial, I hope the terminology and mechanism of the transformation functions will be clear.)
+
+## Whole-tag transformations
+
+You can substituting a new element for an old one, replacing the tag as well as the contents:
+
+```clojure
+jcrit.server=> (pprint (at layout 
+                           [:head] (substitute page-content)
+                           [:body] (substitute page-content)))
+({:tag :html,
+  :attrs nil,
+  :content
+  ("\n"
+   {:tag :p, :content ("Hi, mom!")}
+   "\n"
+   {:tag :p, :content ("Hi, mom!")}
+   "\n\n")})
+```
+
+`after` adds its arguments just after the selected element. It doesn't change the selected element's content, so (for example) you'd use `after` to add a new `<td>` element to a table row. `before` adds its arguments before the selected element. 
+
+You can `wrap` selected nodes in other tags:
+```clojure
+jcrit.server=> (pprint (transform layout [:div#wrapper] 
+                                  (wrap [:div]
+                                  {:id "superdiv", :class "wasted space"})))
+({:tag :html,
+ ...
+     {:tag [:div],                                      ;; <<<= new
+      :attrs {:id "superdiv", :class "wasted space"},   ;; <<<= new
+      :content                                          ;; <<<= new
+      [{:tag :div,
+        :attrs {:id "wrapper"},
+        :content
+        ("\n       " {:type :comment, :data "body"} "\n    ")}]}
 
 
-We can now write a function that does all the work of transforming the [[tutorial layout HTML]] into a useful string. It would look like this:
+You can also `unwrap` to replace a tag with its content:
+
+```clojure
+jcrit.server=> (pprint (transform layout [:div#wrapper] unwrap))
+({:tag :html,
+ ...
+   {:tag :body,
+    :attrs nil,
+    :content
+    ("\n    "
+     "\n       "
+     {:type :comment, :data "body"}
+     "\n    "
+     "\n")}
+   "\n\n")})
+```
+
+Notice the `unwrap` function is given directly. It's unlike other transformation functions, which take arguments and produce new functions that use those arguments. `unwrap` stands alone, since it has no argument (other than the implicit argument of the nodes selected by the selector).
+
+## Attribute transformations
+
+You can perform a variety of transformations on attributes.
+
+* Adding one or more attributes
+    
+    ```clojure
+    jcrit.server=> (pprint (transform layout [:div#wrapper]
+                                      (set-attr :NEWBIE "FRED" :OLDIE "DAWN")))
+    ...
+     {:tag :div,
+      :attrs {:OLDIE "DAWN", :NEWBIE "FRED", :id "wrapper"},
+      :content ("\n       " {:type :comment, :data "body"} "\n    ")}
+    ...
+    ```
+
+* Deleting one or more attributes
+    
+    ```clojure
+    jcrit.server=> (pprint (transform layout [:div#wrapper]
+                                      (remove-attr :id)))
+    ...
+     {:tag :div,
+      :attrs {},
+      :content ("\n       " {:type :comment, :data "body"} "\n    ")}
+    ...
+    ```
+* Adding one or more whitespace-separated classes
+    
+    ```clojure
+    jcrit.server=> (pprint (transform layout [:div#wrapper]
+                                      (add-class "highlight" "plain-styled")))
+    ...
+     {:tag :div,
+      :attrs {:class "highlight plain-styled", :id "wrapper"},
+      :content ("\n       " {:type :comment, :data "body"} "\n    ")}
+     "\n")}
+    ...
+    ```
+
+* Removing one or more classes (no example)
+
+## In summary
+
+We now know how to do this:
+
+```
+jcrit.server=> (println 
+                 (apply str
+                        (emit* 
+                          (at (html-resource "jcrit/views/layout.html")
+                              [:#wrapper]
+                              (content page-content)
+
+                              [:#jquery-code]
+                              (content "\njQuery(function() { \n"
+                                       jquery-content
+                                       "\n});")))))
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Critter4Us</title>
+    <link type="text/css" rel="stylesheet" href="/css/reset.css" />
+    <script type="text/javascript" src="/js/jquery.js"></script>
+    <script type="text/javascript" src="/js/c4.js"></script>
+    <script type="text/javascript" id="jquery-code">
+jQuery(function() { 
+$('input.true-name').first().focus();if (a < b) foo();  ;; <<<====
+});</script>
+</head>
+<body>
+    <div id="wrapper"><p>Hi, mom!</p></div>             ;; <<<====
+</body>
+
+</html>
+```
+
+That's hardly ideal. Both the boilerplate code and global variables should be factored out into a helper function. We'll see how to create it in [[Part 5|Table and Layout Tutorial, Part 5: Frozen Transformations]]. That's straightforward, though. While we're thinking about transformations, let's get down and dirty with a more complex case.
 
 [[Part 4: Duplicating Elements and Nested Transformations|Table and Layout Tutorial, Part 4: Duplicating Elements and Nested Transformations]]  
