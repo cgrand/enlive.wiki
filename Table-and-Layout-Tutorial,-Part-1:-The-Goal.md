@@ -13,12 +13,12 @@ I had some trouble. Since I figure what bewilders me bewilders others, and becau
 Consider this HTML:
 
 ```html
-<form action="/herd-changes" method="post">
+<form action="/herd_changes" method="post">
     <table>
         
         <tr class="per_animal_row">
             <td>
-                <input type="text" class="true-name" name="true-name"/>
+                <input type="text" class="true_name" name="true_name"/>
             </td>
             <td>
                 <select class="species" name="species">
@@ -27,7 +27,7 @@ Consider this HTML:
                 </select>
             </td>
             <td>
-                <input type="text" class="extra-display-info" name="extra-display-info"/>
+                <input type="text" class="extra_display_info" name="extra_display_info"/>
             </td>
         </tr>
 
@@ -53,7 +53,7 @@ Here, in particular, are the transformations I want to make:
 
 * The first table row should be duplicated N times.
 
-* Each of the TD entries should have its name rewritten into Rails-style names: `name="animal-0[true-name]"`. Noir translates them into a map of maps.
+* Each of the TD entries should have its name rewritten into Rails-style names: `name="animal0[true_name]"`. Noir translates them into a map of maps.
 
 * The whole thing needs to be wrapped in this:
 ```html
