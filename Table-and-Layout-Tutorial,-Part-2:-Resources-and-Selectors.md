@@ -163,4 +163,4 @@ I haven't covered all of Enlive's selector variants, but this is enough for us t
 
 
 
-[[Table and Layout Tutorial, Part 3: Transformations]]
+[[Table and Layout Tutorial, Part 3: Simple Transformations]]
