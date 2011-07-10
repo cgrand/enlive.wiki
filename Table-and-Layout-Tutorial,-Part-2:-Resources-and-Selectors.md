@@ -109,12 +109,12 @@ The selector can also contain function calls. If we wanted to select the element
 ```clojure
 jcrit.server=> (pprint (select herd [(attr= :type "text")]))
 ({:tag :input,
-  :attrs {:name "true-name", :class "true-name", :type "text"},
+  :attrs {:name "true_name", :class "true_name", :type "text"},
   :content nil}
  {:tag :input,
   :attrs
-  {:name "extra-display-info",
-   :class "extra-display-info",
+  {:name "extra_display_info",
+   :class "extra_display_info",
    :type "text"},
   :content nil})
 ```
@@ -131,12 +131,12 @@ We get nothing because that selector means "Narrow the scope to `<option>` tags.
 ```clojure
 jcrit.server=> (pprint (select herd [:tr.per_animal_row :input]))
 ({:tag :input,
-  :attrs {:name "true-name", :class "true-name", :type "text"},
+  :attrs {:name "true_name", :class "true_name", :type "text"},
   :content nil}
  {:tag :input,
   :attrs
-  {:name "extra-display-info",
-   :class "extra-display-info",
+  {:name "extra_display_info",
+   :class "extra_display_info",
    :type "text"},
   :content nil})
 ```
