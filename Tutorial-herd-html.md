@@ -1,22 +1,21 @@
 This is HTML used in [[Table and layout tutorial, part 2: resources and selectors]].
 
 ```clojure
-
-<form action="/herd-changes" method="post">
+<form action="/herd_changes" method="post">
     <table>
         
         <tr class="per_animal_row">
             <td>
-                <input type="text" class="true-name" name="true-name"/>
+                <input type="text" class="true_name" name="true_name"/>
             </td>
             <td>
                 <select class="species" name="species">
-                <option selected="selected">Bovine</option>
-                <option>Equine</option>
+                    <option selected="selected">Bovine</option>
+                    <option>Equine</option>
                 </select>
             </td>
             <td>
-                <input type="text" class="extra-display-info" name="extra-display-info"/>
+                <input type="text" class="extra_display_info" name="extra_display_info"/>
             </td>
         </tr>
 
@@ -28,4 +27,6 @@ This is HTML used in [[Table and layout tutorial, part 2: resources and selector
     </table>
 
 </form>
+
+
 ```
