@@ -353,7 +353,7 @@ jcrit.server=> (println
                               [:#wrapper]
                               (content page-content)
 
-                              [:#jquery-code]
+                              [:#jquery_code]
                               (content "\njQuery(function() { \n"
                                        jquery-content
                                        "\n});")))))
