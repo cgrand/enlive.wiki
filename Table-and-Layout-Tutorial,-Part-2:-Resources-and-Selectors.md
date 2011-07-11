@@ -48,7 +48,7 @@ Enlive **nodes** are maps with keys `:tag`, `:attrs`, and `:content`. Content va
 
 ```clojure
     ({:tag :form,
-      :attrs {:method "post", :action "/herd-changes"},
+      :attrs {:method "post", :action "/herd_changes"},
       :content
       ("\n    "         ;; A string
        {:tag :table,
