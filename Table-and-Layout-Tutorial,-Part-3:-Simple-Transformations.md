@@ -1,5 +1,3 @@
-*Unfinished*
-
 [[Part 1: The Goal|Table and Layout Tutorial, Part 1: The Goal]]  
 [[Part 2: Resources and Selectors|Table and Layout Tutorial, Part 2: Resources and Selectors]]  
 Part 3: Simple Transformations  
@@ -8,7 +6,7 @@ Part 3: Simple Transformations
 
 (Comments to [Brian Marick](https://github.com/marick), please.)
 
-In this part, you'll learn how to **transform** one tree structure of Enlive nodes into another. We'll start with the nodes from the [[tutorial layout HTML]]. We'll start with this part of the tree:
+In this part, you'll learn how to **transform** one tree structure of Enlive nodes into another. We'll start with this part of the [[tutorial layout HTML]]'s node:
 
 ```clojure
 jcrit.server=> (pprint (select layout [:div#wrapper]))
@@ -17,7 +15,7 @@ jcrit.server=> (pprint (select layout [:div#wrapper]))
   :content ("\n       " {:type :comment, :data "body"} "\n    ")})
 ```
 
-Let's start with the identity transformation:
+The simplest transformation does nothing:
 
 ```clojure
 jcrit.server=> (pprint (transform layout [:div#wrapper] identity))
@@ -36,7 +34,7 @@ jcrit.server=> (pprint (transform layout [:div#wrapper] identity))
    "\n\n")})
 ```
 
-`transform` takes three arguments. The first is an entire tree or sequence of trees. The second is a selector that picks some subtrees to transform. The final is a function that takes a subtree and returns a new one. Notice that the return value is the entire transformed input, not merely the transformed subtrees.
+`transform` takes three arguments. The first is an entire tree or sequence of trees. The second is a selector that picks some subtrees to transform. The third is a function that takes a subtree and returns a new one. Notice that the return value is the entire transformed input, not merely the transformed subtrees.
 
 As a next step, let's assume some earlier use of `html-resource` gave us this list of nodes:
 
@@ -49,8 +47,8 @@ Here's a `transform` that inserts that into the nodes derived from the [[tutoria
 ```clojure
 jcrit.server=> (pprint (transform layout
                                   [:div#wrapper]
-                                  (fn [tag-node]
-                                    (assoc tag-node :content page-content))))
+                                  (fn [a-selected-node]
+                                    (assoc a-selected-node :content page-content))))
 ({:tag :html,
  ...
      {:tag :div,
@@ -75,16 +73,16 @@ jcrit.server=> (pprint (transform layout
    "\n\n")})
 ```
 
-It's the same result.
+It's the same result. Note well that the `content` function, like the other transforming functions you'll see shortly, returns *another function*. Think of `content` as an abbreviation for `make-content-setter`.
 
 You can give multiple arguments to `content`. Moreover, if any of the arguments has been wrapped up in a sequential, you needn't bother unwrapping them: 
 
 ```clojure
 jcrit.server=> (pprint (transform layout 
                                   [:#wrapper] 
-                                  (content "\n" 
+                                  (content "Say it!" 
                                            [[[page-content]]]  ; <== wrapped
-                                           "\n"
+                                           "Say it again!"
                                            page-content)))
      ...
      {:tag :div,
@@ -99,10 +97,11 @@ jcrit.server=> (pprint (transform layout
 
 The [[tutorial layout HTML]] has a `<script id="jquery_code">` tag that should be transformed to contain a particular page's jQuery code. That code's provided as a vector of strings:
 
+
 ```clojure
 (def jquery-content ["$('input.true_name').first().focus();"
                      "if (a < b) foo();"])
-```                      
+```
 
 To insert it into the right place, this suffices:
 ```clojure
@@ -126,11 +125,12 @@ Notice that the string input is not subject to HTML escapes. (The `<` stays an `
 
 ## emit*
 
-The previous sentence doesn't really provide the right assurance about HTML escapes. `transform` produces a huge pile of nodes---how do we know escaping doesn't happen after those nodes are converted into the string that'll be sent to the browser in an HTML Response? 
+The previous sentence doesn't really provide the right assurance about HTML escapes. `transform` produces a huge pile of nodes–how do we know escaping doesn't happen after those nodes are converted into the string that'll be sent to the browser in an HTML Response? 
 
-Nodes are converted to strings with `emit*`. Note: *strings*; the output is a sequence of strings, not a single joined string. So here's the way to see the final result:
+Nodes are converted to strings with `emit*`. Note the plural: the output is a sequence of strings, not a single joined string. So here's the way to see the final result:
 
 ```clojure
+jcrit.server=> ;; first, stash the transformed value
 jcrit.server=> (def transformed (transform layout 
                                            [:script#jquery_code]
                                            (content "\njQuery(function() { \n"
@@ -181,7 +181,7 @@ jcrit.server=> (pprint (-> layout
    "\n\n")})
 ```
 
-That works, but it's not wildly appealing. This looks better:
+That works, but it's not wildly appealing. The `at` macro lets it look better:
 
 ```clojure
 jcrit.server=> (pprint
@@ -242,11 +242,11 @@ jcrit.server=> (pprint
 
 `append` adds to the end of the selected element's content. `prepend` adds to the beginning. 
 
-(Note: I'm not trying to document all the transformations. See the [core documentation](https://github.com/cgrand/enlive#readme) for the complete list. Alternately, look in the source. By the end of this tutorial, I hope the terminology and mechanism of the transformation functions will be clear.)
+(Note: I'm not trying to document all the transformations. See the [core documentation](https://github.com/cgrand/enlive#readme) for the complete list. Alternately, look in the source. By the end of this tutorial, I hope the terminology and mechanisms used in the transformation functions will be clear.)
 
 ## Whole-tag transformations
 
-You can substituting a new element for an old one, replacing the tag as well as the contents:
+You can substitute a new element for an old one, replacing the tag as well as the contents:
 
 ```clojure
 jcrit.server=> (pprint (at layout 
@@ -262,7 +262,7 @@ jcrit.server=> (pprint (at layout
    "\n\n")})
 ```
 
-`after` adds its arguments just after the selected element. It doesn't change the selected element's content, so (for example) you'd use `after` to add a new `<td>` element to a table row. `before` adds its arguments before the selected element. 
+Another transformation, `after`, adds its arguments just after the selected element. It doesn't change the selected element's content, so (for example) you'd use `after` to add a new `<td>` element to a table row. `before` adds its arguments before the selected element. 
 
 You can `wrap` selected nodes in other tags:
 ```clojure
@@ -278,7 +278,7 @@ jcrit.server=> (pprint (transform layout [:div#wrapper]
         :attrs {:id "wrapper"},
         :content
         ("\n       " {:type :comment, :data "body"} "\n    ")}]}
-
+```
 
 You can also `unwrap` to replace a tag with its content:
 
@@ -297,7 +297,7 @@ jcrit.server=> (pprint (transform layout [:div#wrapper] unwrap))
    "\n\n")})
 ```
 
-Notice the `unwrap` function is given directly. It's unlike other transformation functions, which take arguments and produce new functions that use those arguments. `unwrap` stands alone, since it has no argument (other than the implicit argument of the nodes selected by the selector).
+Notice the `unwrap` function is given directly. It's unlike other transformation functions, which take arguments and produce new functions that use those arguments. `unwrap` can stand alone because there's no argument to give it.
 
 ## Attribute transformations
 
@@ -307,7 +307,7 @@ You can perform a variety of transformations on attributes.
     
     ```clojure
     jcrit.server=> (pprint (transform layout [:div#wrapper]
-                                      (set-attr :NEWBIE "FRED" :OLDIE "DAWN")))
+                                      (set-attr :NEWBIE "FRED", :OLDIE "DAWN")))
     ...
      {:tag :div,
       :attrs {:OLDIE "DAWN", :NEWBIE "FRED", :id "wrapper"},
