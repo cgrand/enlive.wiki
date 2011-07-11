@@ -8,7 +8,7 @@ Part 2: Resources and Selectors
 
 (Comments to [Brian Marick](https://github.com/marick), please.)
 
-At this point, I recommend you [download a version of the Critter4Us app](https://github.com/marick/jcrit/tree/enlive-tutorial) as an easy way to get HTML files.  Alternately, you can look at [[tutorial layout HTML]] and [[tutorial herd HTML]].
+At this point, I recommend you [download a version of the Critter4Us app](https://github.com/marick/jcrit/tree/enlive-tutorial) so that you can type along with me. If you only want to read along, you can refer to these two pages: [[tutorial layout HTML]] and [[tutorial herd HTML]].
 
 Enlive obeys the classpath when looking for what it calls **resources**. In our case, resources are sources of HTML text. That encourages me to put HTML files right next to the code that processes them:
 
@@ -71,7 +71,7 @@ jcrit.server=> (pprint (select layout [:div]))
   :content ("\n       " {:type :comment, :data "body"} "\n    ")})
 ```
 
-The result is a single-element list of matching nodes from the [[tutorial layout HTML]]. Like jQuery, the number of matches doesn't matter unless you need it to.
+The result is a single-element sequence of matching nodes. Like jQuery, Enlive prefers to give you a collection even if it has only a single element. 
 
 In the [[tutorial herd HTML]], there's one `<tr>` with class `per_animal_row` and one without any class. We can select the first into a single-element list like this:
 
@@ -80,11 +80,12 @@ jcrit.server=> (pprint (select herd [:tr.per_animal_row]))
 ({:tag :tr,
   :attrs {:class "per_animal_row"},
   :content
+ ...
 ```
 
-The notation should look familiar from CSS. 
+The `:tr.per_animal_row` notation should look familiar from CSS. 
 
-Later, we'll need to select the `<div>` with id `wrapper` from the [[tutorial layout HTML]]. That could done like this:
+Selecting a node by its id also looks like CSS. Here's an example from the [[tutorial layout HTML]]:
 
 ```clojure
 jcrit.server=> (pprint (select layout [:div#wrapper]))
@@ -119,14 +120,7 @@ jcrit.server=> (pprint (select herd [(attr= :type "text")]))
   :content nil})
 ```
 
-Similarly, we could select any `<option>` tag whose `selected` attribute is `"selected"`, we'd type the following... or would we?
-
-```clojure
-jcrit.server=> (pprint (select herd [:option (attr= :selected "selected")]))
-()
-```
-
-We get nothing because that selector means "Narrow the scope to `<option>` tags. Within that scope, locate any tag whose `selected` attribute is `'selected'`". The way concatenation means scope-narrowing is perhaps clearer if we ask for all `<input>` tags *within* a `<tr>` tag whose class is `per_animal_row`. If you look at the [[tutorial herd HTML]], that would exclude the submit button at the end of the `<table>`. Our query would look like this:
+Concatenating two selectors means "First, narrow the scope according to the first selector. Then, within that scope, apply the second selector." For example, using the [[tutorial herd HTML]], here's all `<input>` tags *within* a `<tr>` tag whose class is `per_animal_row`:
 
 ```clojure
 jcrit.server=> (pprint (select herd [:tr.per_animal_row :input]))
@@ -141,14 +135,14 @@ jcrit.server=> (pprint (select herd [:tr.per_animal_row :input]))
   :content nil})
 ```
 
-If we want to select subtrees where the tag is `<option>` *and* the `selected` attribute is `"selected"`, we have to enclose the two selectors in *another* pair of square brackets to indicate *and*:
+If we want to combine selectors in an *and* relationship, rather than a parent/descendant one, we have to enclose the selectors in *another* pair of square brackets to indicate the *and*:
 
 ```clojure
 jcrit.server=> (pprint (select herd [[:option (attr= :selected "selected")]]))
 ({:tag :option, :attrs {:selected "selected"}, :content ("Bovine")})
 ```
 
-Being a Boolean kind of person, discussion of how to do *and* probably makes you wonder how to do *or*. Enclose the disjunctions in set-brackets (`#{}`):
+To indicate an *or* relationship, enclose the disjunctions in set-brackets (`#{}`):
 
 ```clojure
 jcrit.server=> (pprint (select herd [#{:select (attr= :selected "selected")}]))
@@ -166,7 +160,5 @@ jcrit.server=> (pprint (select herd [#{:select (attr= :selected "selected")}]))
 I haven't covered all of Enlive's selector variants, but this is enough for us to reach our [[goal|Table and Layout Tutorial, Part 1: The Goal]]. You can find all the details [here](http://cgrand.github.com/enlive/syntax.html).
 
 *It wouldn't hurt to have more selector examples, since the selector syntax page introduces a new idea, the state machine, and is also pretty terse.*
-
-
 
 [[Part 3: Simple Transformations|Table and Layout Tutorial, Part 3: Simple Transformations]]  
