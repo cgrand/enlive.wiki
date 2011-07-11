@@ -120,7 +120,7 @@ jcrit.server=> (pprint (select herd [(attr= :type "text")]))
   :content nil})
 ```
 
-Concatenating two selectors means "First, narrow the scope according to the first selector. Then, within that scope, apply the second selector." For example, using the [[tutorial herd HTML]], here's all `<input>` tags *within* a `<tr>` tag whose class is `per_animal_row`:
+Concatenating two selectors means "First, narrow the scope according to the first selector. Then, within that scope, apply the second selector." For example, using the [[tutorial herd HTML]], here's all `<input>` tags within a `<tr>` tag whose class is `per_animal_row`:
 
 ```clojure
 jcrit.server=> (pprint (select herd [:tr.per_animal_row :input]))
@@ -135,7 +135,7 @@ jcrit.server=> (pprint (select herd [:tr.per_animal_row :input]))
   :content nil})
 ```
 
-If we want to combine selectors in an *and* relationship, rather than a parent/descendant one, we have to enclose the selectors in *another* pair of square brackets to indicate the *and*:
+If we want to combine selectors in an *and* relationship, rather than a parent/descendant one, we have to enclose the selectors in a second pair of square brackets to indicate the *and*:
 
 ```clojure
 jcrit.server=> (pprint (select herd [[:option (attr= :selected "selected")]]))
