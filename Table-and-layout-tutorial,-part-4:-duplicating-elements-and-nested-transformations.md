@@ -17,10 +17,9 @@ We'll now work on the [[tutorial herd HTML]]. Within it are `<tr>` elements like
             </td>
             <!--two more td elements-->
         </tr>
-</form>
 ```
 
-We want to replace that with N copies, with each copy transformed so that all the `<td>` element `name` attributes have been replaced with animal*N*[*original-value*]. (So the first `<td>` in the first `<tr>` would have `name=animal0["true_name"]`.
+We want to replace that single `<tr>` with N copies, with each copy transformed so that all the `<td>` element `name` attributes have been replaced with animal*N*[*original-value*]. (So the first `<td>` in the first `<tr>` would have `name=animal0["true_name"]`.
 
 ## Duplicating elements with clone-for
 To duplicate elements, you use the `clone-for` transformation. It starts out looking like the ordinary `for` list comprehension:
@@ -30,9 +29,9 @@ jcrit.server=> (transform herd [:tr.per_animal_row]
                           (clone-for [i (range 4)] ...transformation...))
 ```
 
-That implies iteration over `[0 1 2 3]`, making each value available to `...transformation...` via the symbol `i`, and collecting all the results together as a sequence. Each of those results must be a transformation---that is, a function that takes Enlive nodes and does something to them that produces Enlive nodes. In this particular case, there will be four transformations. 
+That implies iteration over `[0 1 2 3]`, making each value available to `...transformation...` via the symbol `i`, and collecting all the results together as a sequence. Each of the collected results must be a transformation–that is, a function that takes Enlive nodes and does something to them that produces Enlive nodes. In this particular case, there will be four transformations. 
 
-We don't have to use "i", so let's begin by just using the identity transformation:
+We don't have to use `i`, so let's begin by using the identity transformation:
 
 ```clojure
 jcrit.server=> (pprint 
@@ -40,7 +39,7 @@ jcrit.server=> (pprint
                              (clone-for [i (range 4)] identity)))
 ```
 
-This works:
+That works:
 ```clojure
 ({:tag :html,
  ...
@@ -67,10 +66,11 @@ The `clone` part of `clone-for` will then apply each of these to the selection, 
 jcrit.server=> (map (fn [transformation] (transformation ({:tag :tr...})))
                     [identity identity identity identity]
 ( ({:tag :tr...}) ({:tag :tr...}) ({:tag :tr...}) ({:tag :tr...}) )
+```
 
 `clone-for` also does the usual Enlive flattening of the result.
 
-We could also choose to use the "loop index". For fun, let's make it the `content` of the `<tr>`:
+We could also choose to use `clone-for`'s "loop index". For fun, let's make its stringified value the `content` of the `<tr>`:
 
 ```clojure
 jcrit.server=> (pprint 
@@ -84,7 +84,7 @@ jcrit.server=> (pprint
          {:tag :tr, :attrs {:class "per_animal_row"}, :content ("3")}
 ```
 
-It'd be easy to remove the `:class` attribute with `remove-class`. That raises an interesting question, though: how can we *both* remove the class and change the content? 
+Although meaningless HTML, that looks tidy. It'd look tidier if we removed the `:class` attribute with `remove-class`. (After all, it's only there to give the transformation something to grab onto.) Can we both change the content and remove an attribute?) Why, of course!
 
 ## Chaining transformations with do->
 
@@ -165,6 +165,4 @@ jcrit.server=> (pprint
               {:name "animal1[true_name]",
 ```
 
-## The generic transformation function
-
-## Grabbing hold of the selected nodes
+[[Part 5: Frozen Transformations, Including Snippets and Templates|Table and Layout Tutorial, Part 5: Frozen Transformations]]  
