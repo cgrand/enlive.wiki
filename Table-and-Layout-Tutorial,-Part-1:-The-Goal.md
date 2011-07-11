@@ -64,7 +64,7 @@ Here, in particular, are the transformations I want to make:
     <link href="/css/reset.css" rel="stylesheet" type="text/css">
     <script src="/js/jquery.js" type="text/javascript"></script>
     <script src="/js/c4.js" type="text/javascript"></script>
-    <script id="jquery-code" type="text/javascript">
+    <script id="jquery_code" type="text/javascript">
         <!--jquery-->
     </script>
 </head>
