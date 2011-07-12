@@ -6,13 +6,14 @@ Part 5: Frozen Transformations, Including Snippets and Templates
 
 (Comments to [Brian Marick](https://github.com/marick), please.)
 
-Up to now, we've been computing transformations immediately. In a web server, though, the transformations have to be stored and run on demand. There are three common scenarios:
+Up to now, we've been computing transformations immediately. In a web server, though, the transformations have to be stored and run on demand. There are four common scenarios:
 
-* The transformation is to take a list of nodes as input and produces another list as output.
-* It takes an HTML resource as input and produces a list of nodes as output.
-* It takes an HTML resource as input and produces strings as output.
+* You want to parameterize a transformation, apply it to many different nodes, and get nodes as a result.
+* You want to transform the same node many times, perhaps parameterizing it differently each time, getting nodes as a result.
+* You want to transform an HTML resource into nodes, perhaps parameterizing it differently each time.
+* You want to do the previous, but you want the result as strings.
 
-## transformation: varying nodes and fixed arguments &rArr; nodes
+## transformation: varying nodes and fixed parameters &rArr; nodes
 
 Suppose that you often want to wrap the `<div>` with id `wrapper` in another div that sets the `text-align` to `center`. It's easy to make a function to do that:
 
@@ -98,7 +99,7 @@ That's all well and good, but the use of `nodes` is completely stylized. It adds
 
 Notice that `transformation` allows the full `at` syntax.
 
-## snippet*: fixed nodes and varying arguments to nodes
+## snippet*: fixed nodes and varying parameters &rArr; nodes
 
 The functions we created above contained transformations whose parameters (like the direction) were fixed at creation time, said functions then being applicable to a variety of nodes. In a web application, you more typically have a fixed set of nodes and vary the parameters (what you plug into the nodes). `snippet*` can be used for that.
 
@@ -122,8 +123,108 @@ jcrit.server=> (pprint (directional-layout "ltr"))
         :attrs {:id "wrapper"},
  ...
 ```
-jcrit.server=> 
 
-## snippet: fixed resource to nodes
-## template: fixed resource to strings
-## Plugging into Noir
+## snippet and defsnippet: fixed resource and varying parameters &rArr; nodes
+
+In a web application, the fixed set of nodes is often found via `html-resource`. Rather than weaving together `snippet*` and `html-resource`, you can use `snippet`. It takes both a resource and a selector, so that you can store many snippets in the same file.
+
+```clojure
+(def herd-with-size 
+     (snippet "jcrit/views/herd_changes.html" [:#animal_addition_form]
+              [number-of-animals]
+
+     [:tr.per_animal_row]  
+                             (clone-for [i (range number-of-animals)] 
+                                [:input.true_name]
+                                (set-attr :name (new-name i "true_name"))
+
+                                [:select.species]
+                                (set-attr :name (new-name i "species"))
+
+                                [:input.extra_display_info]
+                                (set-attr :name (new-name i "extra_display_info")))))
+
+jcrit.server=> (println (apply str (emit* (herd-with-size 12))))
+<form id="animal_addition_form" method="post" action="/herd_changes">
+    <table>
+        <tr class="per_animal_row">
+            <td>
+                <input name="animal0[true_name]" class="true_name" type="text" />
+            </td>
+  ...
+            <td>
+                <input name="animal11[extra_display_info]" class="extra_display_info" type="text" />
+            </td>
+        </tr>
+
+        <tr>
+          <td style="text-align: center" colspan="3">
+            <input value="Make the Change" type="submit" />
+          </td>
+        </tr>
+    </table>
+
+</form>
+```
+
+Since you'll almost always bind `snippet`'s return value to a var, `defsnippet` does that for you:
+
+```clojure
+(defsnippet herd-with-size "jcrit/views/herd_changes.html" [:#animal_addition_form]
+   [number-of-animals]
+
+   [:tr.per_animal_row]  
+   (clone-for [i (range number-of-animals)] 
+     [:input.true_name]
+     (set-attr :name (new-name i "true_name"))
+
+     [:select.species]
+     (set-attr :name (new-name i "species"))
+
+     [:input.extra_display_info]
+     (set-attr :name (new-name i "extra_display_info"))))
+```
+
+
+## template and deftemplate: fixed resource and varying parameters &rArr; strings
+
+A template is a function that takes nodes and other arguments, combines them with a fixed resource and produces strings. It's expected to use the whole resource, so it doesn't have `snippet`'s selector argument. Here's the `deftemplate` form:
+
+```clojure
+(deftemplate layout "jcrit/views/layout.html"  
+  [body & jquery-content]
+
+  [:#wrapper]
+  (content body)
+
+  [:#jquery_code]
+  (content "\njQuery(function() { \n"
+           jquery-content
+           "\n});"))
+```
+
+It would be used like this:
+
+```clone
+jcrit.server=> (println
+                 (apply str
+                        (layout (herd-with-size 12)
+                                ["$('input.true_name').first().focus();"
+                                 "$('select.species').change(C4.util...);"
+                                 "$('input.extra_display_info').change(C4.util....);"])))
+```
+
+
+## Reaching the [[goal|Table and Layout Tutorial, Part 1: The Goal]]
+
+The call to `layout` just above is what we need to produce the right html. It just needs to be embedded in Noir. Fortunately, Noir's page functions accept either a single string or a sequence of strings, so we don't have to `apply str`. This is all we need:
+
+```clojure
+(defpage "/herd_changes/new" []
+  (layout (herd-with-size 12)
+          ["$('input.true_name').first().focus();"
+           "$('select.species').change(C4.util...);"
+           "$('input.extra_display_info').change(C4.util....);"]))
+```
+
+I hope this tutorial has been useful to you. --- [Brian Marick](https://github.com/marick)
