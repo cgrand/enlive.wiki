@@ -1,5 +1,3 @@
-*Unfinished*
-
 [[Part 1: The Goal|Table and Layout Tutorial, Part 1: The Goal]]  
 [[Part 2: Resources and Selectors|Table and Layout Tutorial, Part 2: Resources and Selectors]]  
 [[Part 3: Simple Transformations|Table and Layout Tutorial, Part 3: Simple Transformations]]  
