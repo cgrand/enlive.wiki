@@ -211,7 +211,7 @@ A template is a function that takes nodes and other arguments, combines them wit
 
 It could be used like this:
 
-```clone
+```clojure
 jcrit.server=> (println
                  (apply str
                         (layout (herd-with-size 12)
