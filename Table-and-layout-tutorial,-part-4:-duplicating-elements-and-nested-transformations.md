@@ -61,14 +61,32 @@ The `for` part of `clone-for` will produce this:
 [identity identity identity identity]
 ```
 
-The `clone` part of `clone-for` will then apply each of these to the selection, something like this:
+The `clone` part of `clone-for` will then create a function that applies each of these to the selection, something like this:
 ```clojure
-jcrit.server=> (map (fn [transformation] (transformation ({:tag :tr...})))
-                    [identity identity identity identity]
-( ({:tag :tr...}) ({:tag :tr...}) ({:tag :tr...}) ({:tag :tr...}) )
+(fn [selection] 
+    (map (fn [transformation] (transformation selection))
+         [identity identity identity identity]))
 ```
 
-`clone-for` also does the usual Enlive flattening of the result.
+When `transform` applies that new function to the actual selection, unchanged duplicates are made:
+
+```clojure
+jcrit.server=> (transform herd [:tr.per_animal_row] 
+                          (fn [selection] ....)
+({:tag :html,
+ ...
+     {:tag :tr,
+          :attrs {:class "per_animal_row"}...}
+     {:tag :tr,
+          :attrs {:class "per_animal_row"}...}
+     {:tag :tr,
+          :attrs {:class "per_animal_row"}...}
+     {:tag :tr,
+          :attrs {:class "per_animal_row"}...}
+
+```
+
+`clone-for` also arranges for the usual Enlive flattening of the result.
 
 We could also choose to use `clone-for`'s "loop index". For fun, let's make its stringified value the `content` of the `<tr>`:
 
@@ -84,7 +102,7 @@ jcrit.server=> (pprint
          {:tag :tr, :attrs {:class "per_animal_row"}, :content ("3")}
 ```
 
-Although meaningless HTML, that looks tidy. It'd look tidier if we removed the `:class` attribute with `remove-class`. (After all, it's only there to give the transformation something to grab onto.) Can we both change the content and remove an attribute?) Why, of course!
+Although meaningless HTML, that looks tidy. It'd look tidier if we removed the `:class` attribute with `remove-class`. (After all, it's only there to identify the `<tr>` to be transformed.) Can we both change the content and remove an attribute?) Why, of course!
 
 ## Chaining transformations with do->
 
@@ -109,7 +127,7 @@ jcrit.server=> (pprint
 
 ## Nested selections with group-for
 
-We know how to modify-while-duplicating selected nodes, but that's not the problem we're trying to solve. We want to modify nodes *below* the duplicated nodes. That is, we want to duplicate a `<tr>` but modify the `<td>` nodes beneath it. 
+We now know how to duplicate and modify selected nodes, but that's not the problem we're trying to solve. We want to modify nodes *below* the duplicated nodes. That is, we want to duplicate a `<tr>` but modify the `<td>` nodes beneath it. 
 
 That sounds familiar. In [[Part 3|Table and Layout Tutorial, Part 3: Simple Transformations]], you saw how `at` could be used to scope a set of transformations underneath some selected nodes:
 
@@ -127,6 +145,7 @@ That sounds familiar. In [[Part 3|Table and Layout Tutorial, Part 3: Simple Tran
 If you give more than one argument to `group-for`, it accepts a similar syntax:
 
 ```clojure
+jcrit.server=> ;; First, a utility function.
 jcrit.server=> (defn new-name [index base-name]
                   (cl-format nil "animal~A[~A]" index base-name))
 #'jcrit.server/new-name
@@ -163,6 +182,11 @@ jcrit.server=> (pprint
              {:tag :input,
               :attrs
               {:name "animal1[true_name]",
+   ...
 ```
+
+## Where we stand
+
+We can turn the [[tutorial herd HTML]] and [[tutorial layout HTML]] into Enlive nodes. We know how to duplicate and modify the herd nodes. We know how to insert nodes into the layout nodes. All that remains is to plug the two together and make them work within the Noir web framework.
 
 [[Part 5: Frozen Transformations, Including Snippets and Templates|Table and Layout Tutorial, Part 5: Frozen Transformations]]  
