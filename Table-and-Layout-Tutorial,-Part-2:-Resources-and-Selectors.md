@@ -44,7 +44,7 @@ jcrit.server=> (pprint herd)
      ...
 ```
 
-Enlive **nodes** are maps with keys `:tag`, `:attrs`, and `:content`. Content values are lists with a combination of strings and nodes:
+Enlive **nodes** are maps with keys `:tag`, `:attrs`, and `:content`. Attributes are represented as a map, and content values are lists with a combination of strings and nodes:
 
 ```clojure
     ({:tag :form,
