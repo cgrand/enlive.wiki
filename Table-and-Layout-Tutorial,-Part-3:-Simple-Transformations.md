@@ -305,7 +305,7 @@ You can perform a variety of transformations on attributes.
 
 * Adding one or more attributes
     
-    ```clojure
+```clojure
     jcrit.server=> (pprint (transform layout [:div#wrapper]
                                       (set-attr :NEWBIE "FRED", :OLDIE "DAWN")))
     ...
@@ -313,11 +313,11 @@ You can perform a variety of transformations on attributes.
       :attrs {:OLDIE "DAWN", :NEWBIE "FRED", :id "wrapper"},
       :content ("\n       " {:type :comment, :data "body"} "\n    ")}
     ...
-    ```
+```
 
 * Deleting one or more attributes
     
-    ```clojure
+```clojure
     jcrit.server=> (pprint (transform layout [:div#wrapper]
                                       (remove-attr :id)))
     ...
@@ -325,10 +325,11 @@ You can perform a variety of transformations on attributes.
       :attrs {},
       :content ("\n       " {:type :comment, :data "body"} "\n    ")}
     ...
-    ```
+```
+
 * Adding one or more whitespace-separated classes
     
-    ```clojure
+```clojure
     jcrit.server=> (pprint (transform layout [:div#wrapper]
                                       (add-class "highlight" "plain-styled")))
     ...
@@ -337,15 +338,15 @@ You can perform a variety of transformations on attributes.
       :content ("\n       " {:type :comment, :data "body"} "\n    ")}
      "\n")}
     ...
-    ```
+```
 
 * Removing one or more classes (no example)
 
 ## In summary
 
 We now know how to do this:
+```clojure
 
-```
 jcrit.server=> (println 
                  (apply str
                         (emit* 
@@ -357,6 +358,8 @@ jcrit.server=> (println
                               (content "\njQuery(function() { \n"
                                        jquery-content
                                        "\n});")))))
+```
+```html
 <!DOCTYPE html>
 <html>
 <head>
