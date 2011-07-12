@@ -1,7 +1,7 @@
 This is HTML used in [[Table and layout tutorial, part 2: resources and selectors]].
 
 ```clojure
-<form action="/herd_changes" method="post">
+<form action="/herd_changes" method="post" id="animal_addition_form">
     <table>
         
         <tr class="per_animal_row">
