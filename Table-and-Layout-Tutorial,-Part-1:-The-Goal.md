@@ -8,12 +8,12 @@ Part 1: The Goal
 
 Critter4Us is a webapp used to reserve animals for labs and demonstrations at the [University of Illinois College of Veterinary Medicine](http://vetmed.illinois.edu/aacup/)</a>. I've decided to rewrite it in Clojure. I'm using [Noir]("http://www.webnoir.org/") as the base framework. Because I'm using jQuery, I find Enlive attractive: they both share the metaphor of CSS selectors, and they both want you to keep code separate from the objects it's working on.
 
-I had some trouble. Since I figure what confuses me confuses others, I decided to write yet another Enlive tutorial.
+I had some trouble. Since I figure what confuses me confuses others, I decided to write yet another Enlive tutorial. This one complements the others out there because it explains from the bottom up rather than from the top down.
 
-Consider this HTML:
+Let's begin! Consider this HTML:
 
 ```html
-<form action="/herd_changes" method="post">
+<form action="/herd_changes" method="post" id="animal_addition_form">
     <table>
         
         <tr class="per_animal_row">
