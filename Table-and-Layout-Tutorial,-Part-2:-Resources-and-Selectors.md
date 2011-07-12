@@ -34,7 +34,7 @@ Once a resource has been loaded, what does it look like?
 
 ```clojure
 jcrit.server=> (pprint herd)
-({:tag :html,
+({:tag :html,  ;; Everything is wrapped in an <html> tag
   :attrs nil,
   :content
   ({:tag :body,
@@ -48,7 +48,10 @@ Enlive **nodes** are maps with keys `:tag`, `:attrs`, and `:content`. Content va
 
 ```clojure
     ({:tag :form,
-      :attrs {:method "post", :action "/herd_changes"},
+      :attrs 
+      {:id "animal_addition_form",
+       :method "post",
+       :action "/herd_changes"},
       :content
       ("\n    "         ;; A string
        {:tag :table,
