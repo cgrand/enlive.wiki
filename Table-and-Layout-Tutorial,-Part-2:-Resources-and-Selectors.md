@@ -106,7 +106,7 @@ jcrit.server=> (pprint (select layout [:#wrapper]))
   :content ("\n       " {:type :comment, :data "body"} "\n    ")})
 ```
 
-Note the colon at the front of `:#wrapper`: the value must be a symbol.
+Note the colon at the front of `:#wrapper`: the value must be a keyword.
 
 The selector can also contain function calls. If we wanted to select the element from the [[tutorial herd HTML]] that has a `type` attribute of `text`, we'd do this:
 
