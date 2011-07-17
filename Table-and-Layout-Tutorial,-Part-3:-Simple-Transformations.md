@@ -88,9 +88,9 @@ jcrit.server=> (pprint (transform layout
      {:tag :div,
       :attrs {:id "wrapper"},
       :content
-      ("\n"
+      ("Say it!"
        {:tag :p, :content ("Hi, mom!")}  ; <== unwrapped
-       "\n"
+       "Say it again!"
        {:tag :p, :content ("Hi, mom!")})}
      ...
 ```
@@ -267,11 +267,11 @@ Another transformation, `after`, adds its arguments just after the selected elem
 You can `wrap` selected nodes in other tags:
 ```clojure
 jcrit.server=> (pprint (transform layout [:div#wrapper] 
-                                  (wrap [:div]
+                                  (wrap :div
                                   {:id "superdiv", :class "wasted space"})))
 ({:tag :html,
  ...
-     {:tag [:div],                                      ;; <<<= new
+     {:tag :div,                                        ;; <<<= new
       :attrs {:id "superdiv", :class "wasted space"},   ;; <<<= new
       :content                                          ;; <<<= new
       [{:tag :div,
