@@ -17,7 +17,7 @@ We'll now work on the [[tutorial herd HTML]]. Within it are `<tr>` elements like
         </tr>
 ```
 
-We want to replace that single `<tr>` with N copies, with each copy transformed so that all the `<td>` element `name` attributes have been replaced with animal*N*[*original-value*]. (So the first `<td>` in the first `<tr>` would have `name=animal0["true_name"]`.
+We want to replace that single `<tr>` with N copies, with each copy transformed so that all the `<td>` element `name` attributes have been replaced with animal*N*[*original-value*]. (So the first `<td>` in the first `<tr>` would have `name="animal0[true_name]"`.
 
 ## Duplicating elements with clone-for
 To duplicate elements, you use the `clone-for` transformation. It starts out looking like the ordinary `for` list comprehension:
@@ -123,7 +123,7 @@ jcrit.server=> (pprint
  ...
 ```
 
-## Nested selections with group-for
+## Nested selections with clone-for
 
 We now know how to duplicate and modify selected nodes, but that's not the problem we're trying to solve. We want to modify nodes *below* the duplicated nodes. That is, we want to duplicate a `<tr>` but modify the `<td>` nodes beneath it. 
 
@@ -140,7 +140,7 @@ That sounds familiar. In [[Part 3|Table and Layout Tutorial, Part 3: Simple Tran
                               "\n});")))
 ```
 
-If you give more than one argument to `group-for`, it accepts a similar syntax:
+If you give more than one argument to `clone-for`, it accepts a similar syntax:
 
 ```clojure
 jcrit.server=> ;; First, a utility function.
