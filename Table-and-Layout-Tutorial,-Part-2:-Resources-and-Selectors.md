@@ -8,7 +8,7 @@ Part 2: Resources and Selectors
 
 (Comments to [Brian Marick](https://github.com/marick), please.)
 
-At this point, I recommend you [download a version of the Critter4Us app](https://github.com/marick/jcrit/tree/enlive-tutorial) so that you can type along with me. If you only want to read along, you can refer to these two pages: [[tutorial layout HTML]] and [[tutorial herd HTML]].
+At this point, I recommend you [download a version of the Critter4Us app](https://github.com/marick/enlive-tutorial) so that you can type along with me. If you only want to read along, you can refer to these two pages: [[tutorial layout HTML]] and [[tutorial herd HTML]].
 
 Enlive obeys the classpath when looking for what it calls **resources**. In our case, resources are sources of HTML text. That encourages me to put HTML files right next to the code that processes them:
 
