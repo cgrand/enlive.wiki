@@ -233,6 +233,6 @@ The call to `layout` just above produces the the HTML we wanted [[so long ago|Ta
            "$('input.extra_display_info').change(C4.util.column_propagator('input.extra_display_info'));"]))
 ```
 
-If you'd like to see the complete clojure files, they're here: [layout](https://github.com/marick/jcrit/blob/enlive-tutorial/src/jcrit/views/layout.clj), [herd form](https://github.com/marick/jcrit/blob/enlive-tutorial/src/jcrit/views/herd_changes.clj). They differ slightly from the code snippets here. 
+If you'd like to see the complete clojure files, they're here: [layout](https://github.com/marick/enlive-tutorial/blob/master/src/jcrit/views/layout.clj), [herd form](https://github.com/marick/enlive-tutorial/blob/master/src/jcrit/views/herd_changes.clj). They differ slightly from the code snippets here. 
 
 I hope this tutorial has been useful to you. --- [Brian Marick](https://github.com/marick)
