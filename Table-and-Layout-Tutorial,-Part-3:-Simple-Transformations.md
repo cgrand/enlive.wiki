@@ -125,7 +125,7 @@ Notice that the string input is not subject to HTML escapes. (The `<` stays an `
 
 ## emit*
 
-The previous sentence doesn't really provide the right assurance about HTML escapes. `transform` produces a huge pile of nodes–how do we know escaping doesn't happen after those nodes are converted into the string that'll be sent to the browser in an HTML Response? 
+The previous sentence doesn't really provide the right assurance about HTML escapes. `transform` produces a huge pile of nodes–how do we know that escaping doesn't happen _after_ those nodes are converted into the string to be sent to the browser in an HTML Response? 
 
 Nodes are converted to strings with `emit*`. Note the plural: the output is a sequence of strings, not a single joined string. So here's the way to see the final result:
 
