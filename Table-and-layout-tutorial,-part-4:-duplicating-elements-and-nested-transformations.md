@@ -20,6 +20,7 @@ We'll now work on the [[tutorial herd HTML]]. Within it are `<tr>` elements like
 We want to replace that single `<tr>` with N copies, with each copy transformed so that all the `<td>` element `name` attributes have been replaced with animal*N*[*original-value*]. (So the first `<td>` in the first `<tr>` would have `name="animal0[true_name]"`.
 
 ## Duplicating elements with clone-for
+
 To duplicate elements, you use the `clone-for` transformation. It starts out looking like the ordinary `for` list comprehension:
 
 ```clojure
@@ -38,6 +39,7 @@ jcrit.server=> (pprint
 ```
 
 That works:
+
 ```clojure
 ({:tag :html,
  ...
@@ -54,37 +56,37 @@ That works:
 
 Let's step through it to make sure it's clear *how* it works.
 
-The `for` part of `clone-for` will produce this:
-```clojure
-[identity identity identity identity]
-```
+1. The `for` part of `clone-for` will produce this:
 
-The `clone` part of `clone-for` will then create a function that applies each of these to the selection, something like this:
-```clojure
-(fn [selection] 
-    (map (fn [transformation] (transformation selection))
-         [identity identity identity identity]))
-```
+    ```clojure
+    [identity identity identity identity]
+    ```
+2. The `clone` part of `clone-for` will then create a function that applies each of these to the selection, something like this:
 
-When `transform` applies that new function to the actual selection, unchanged duplicates are made:
+    ```clojure
+    (fn [selection] 
+        (map (fn [transformation] (transformation selection))
+             [identity identity identity identity]))
+    ```
 
-```clojure
-jcrit.server=> (transform herd [:tr.per_animal_row] 
-                          (fn [selection] ....)
-({:tag :html,
- ...
-     {:tag :tr,
-          :attrs {:class "per_animal_row"}...}
-     {:tag :tr,
-          :attrs {:class "per_animal_row"}...}
-     {:tag :tr,
-          :attrs {:class "per_animal_row"}...}
-     {:tag :tr,
-          :attrs {:class "per_animal_row"}...}
+3. When `transform` applies that new function to the actual selection, duplicates are made:
 
-```
+    ```clojure
+    jcrit.server=> (transform herd [:tr.per_animal_row] 
+                              (fn [selection] ....)
+    ({:tag :html,
+     ...
+         {:tag :tr,
+              :attrs {:class "per_animal_row"}...}
+         {:tag :tr,
+              :attrs {:class "per_animal_row"}...}
+         {:tag :tr,
+              :attrs {:class "per_animal_row"}...}
+         {:tag :tr,
+              :attrs {:class "per_animal_row"}...}
+    ```
 
-`clone-for` also arranges for the usual Enlive flattening of the result.
+Further, `clone-for` arranges for the usual Enlive flattening of the result.
 
 We could also choose to use `clone-for`'s "loop index". For fun, let's make its stringified value the `content` of the `<tr>`:
 
