@@ -265,6 +265,7 @@ jcrit.server=> (pprint (at layout
 Another transformation, `after`, adds its arguments just after the selected element. It doesn't change the selected element's content, so (for example) you'd use `after` to add a new `<td>` element to a table row. `before` adds its arguments before the selected element. 
 
 You can `wrap` selected nodes in other tags:
+
 ```clojure
 jcrit.server=> (pprint (transform layout [:div#wrapper] 
                                   (wrap :div
