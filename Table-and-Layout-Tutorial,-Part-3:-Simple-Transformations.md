@@ -346,8 +346,8 @@ You can perform a variety of transformations on attributes.
 ## In summary
 
 We now know how to do this:
-```clojure
 
+```clojure
 jcrit.server=> (println 
                  (apply str
                         (emit* 
@@ -360,6 +360,7 @@ jcrit.server=> (println
                                        jquery-content
                                        "\n});")))))
 ```
+
 ```html
 <!DOCTYPE html>
 <html>
