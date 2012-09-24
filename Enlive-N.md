@@ -15,9 +15,9 @@ Notes on the direction of Enlive. This is not a road map.
   * no dynamic support
 * hiccup-like helper
 * parallel execution of selectors by default
-* new template/snippet macro
+* new macro to replace template/snippet
   * ternary rhythm (selector op data)
-  * extensible
+  * extensible (net.cgrand.xmacros)
 
 Sample
 
@@ -25,6 +25,7 @@ Sample
       docstring? 
       :opt1 XXX :opt2 YYY
       ([args]
-        sel1 op1 data1)
+        sel1 op1 data1
+        sel2 op2 data2)
       other arities)
 
