@@ -1,0 +1,27 @@
+# Enlive N(ext)
+
+Notes on the direction of Enlive. This is not a road map.
+
+* Removes distinction between templates and snippets
+  * Need to define a new seq type and a `as-nodes` function
+  * Seq support is nearly mandatory for Ring
+* More options
+  * parser, encoding, http client, serializer...
+  * standard way to specify them
+* move away from TagSoup (better html 5 support)
+* new state machine (shared with regex)
+* static CSS-in-string selectors
+  * no dynamic support
+* hiccup-like helper
+* parallel execution of selectors by default
+* new template/snippet macro
+  * ternary rhythm (selector op data)
+  * extensible
+
+    (defpage name resource 
+      docstring? 
+      :opt1 XXX :opt2 YYY
+      ([args]
+        sel1 op1 data1)
+      other arities)
+
