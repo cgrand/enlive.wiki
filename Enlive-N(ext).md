@@ -18,6 +18,7 @@ Notes on the direction of Enlive. This is not a road map.
 * new macro to replace template/snippet
   * ternary rhythm (selector op data)
   * extensible (net.cgrand.xmacros)
+  * paves the way for Clojurescript
 
 Sample
 
