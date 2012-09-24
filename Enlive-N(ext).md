@@ -1,9 +1,5 @@
 # Enlive N(ext)
 
-<iframe style="border: 0; margin: 0; padding: 0;"
-        src="https://www.gittip.com/cgrand/widget.html"
-        width="48pt" height="20pt"></iframe>
-
 Notes on the direction of Enlive. This is not a road map.
 
 * Removes distinction between templates and snippets
