@@ -5,6 +5,7 @@ Notes on the direction of Enlive. This is not a road map.
 * Removes distinction between templates and snippets
   * Need to define a new seq type and a `as-nodes` function
   * Seq support is nearly mandatory for Ring
+  * snippets sub selection through `:only` option
 * More options
   * parser, encoding, http client, serializer...
   * standard way to specify them
@@ -18,7 +19,9 @@ Notes on the direction of Enlive. This is not a road map.
   * ternary rhythm (selector op data)
   * extensible
 
-    (defpage name resource 
+Sample
+
+    (deftemplate name resource 
       docstring? 
       :opt1 XXX :opt2 YYY
       ([args]
