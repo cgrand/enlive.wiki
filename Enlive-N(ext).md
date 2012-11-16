@@ -7,6 +7,10 @@ Notes on the direction of Enlive. This is not a road map.
   * Seq support is nearly mandatory for Ring
     * Or explicit call to a serialization fn?
   * snippets sub selection through `:only` option
+* New execution model for templates: "plucking"
+  * parallel execution of selectors
+  * as soon as a selectors match, the matching fragment is plucked out (and saved with the state-machine state)
+    * the remaining tree can be partially serialized
 * More options
   * parser, encoding, http client, serializer...
   * standard way to specify them
@@ -16,7 +20,6 @@ Notes on the direction of Enlive. This is not a road map.
   * no dynamic support
     * dynamic only through [:traditional :selectors]
 * hiccup-like helper
-* parallel execution of selectors by default
 * new macro to replace template/snippet
   * ternary rhythm (selector op data)
   * extensible (net.cgrand.xmacros)
