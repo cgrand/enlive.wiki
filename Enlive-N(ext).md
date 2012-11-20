@@ -7,8 +7,9 @@ Notes on the direction of Enlive. This is not a road map.
   * Seq support is nearly mandatory for Ring
     * Or explicit call to a serialization fn?
   * snippets sub selection through `:only` option
-* New execution model for templates: "plucking"
+* New execution model for templates: 
   * parallel execution of selectors
+  * node selectors as a special case of fragment selectors
   * as soon as a selectors match, the matching fragment is plucked out (and saved with the state-machine state)
     * the remaining tree can be partially serialized
 * More options
