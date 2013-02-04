@@ -2,6 +2,7 @@
 
 Notes on the direction of Enlive. This is not a road map.
 
+* First-order transformations
 * Removes distinction between templates and snippets
   * Need to define a new seq type and a `as-nodes` function
   * Seq support is nearly mandatory for Ring
