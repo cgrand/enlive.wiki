@@ -3,6 +3,8 @@
 Notes on the direction of Enlive. This is not a road map.
 
 * First-order transformations
+  * Really, really, really important: no more discrete selectors and transformation at the lowest level.
+  * Everything is a transformation.
 * Removes distinction between templates and snippets
   * Need to define a new seq type and a `as-nodes` function
   * Seq support is nearly mandatory for Ring
