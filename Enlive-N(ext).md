@@ -33,9 +33,5 @@ An important piece of the previous sentence is *current context*. A template sit
 * static CSS-in-string selectors
   * no dynamic support
     * dynamic only through [:traditional :selectors]
-* new macro to replace template/snippet
-  * ternary rhythm (selector op data)
-  * extensible (net.cgrand.xmacros)
-  * paves the way for Clojurescript
 
 
