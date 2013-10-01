@@ -57,8 +57,7 @@ Note that both @html-resource@ and @xml-resource@ return their argument when it 
 
 h1. Tutorial
 
-"Getting started":Getting-started
-
+"Getting started":./Getting-started
 
 h1. XML limitations
 
