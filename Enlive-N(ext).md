@@ -1,5 +1,7 @@
 # Enlive N(ext)
 
+Enlive N(ext) is live https://github.com/cgrand/enliven
+
 Notes on the direction of Enlive. This is not a road map.
 
 ## Transformations overhaul
