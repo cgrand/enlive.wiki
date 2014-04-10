@@ -53,7 +53,7 @@ Here, in particular, are the transformations I want to make:
 
 * The first table row should be duplicated N times.
 
-* Each of the TD entries should have its name rewritten into Rails-style names: `name="animal0[true_name]"`. Noir translates them into a map of maps.
+* Each of the TD entries should have its name rewritten into Rails-style names: ```name="animal0[true_name]"```. Noir translates them into a map of maps.
 
 * The whole thing needs to be wrapped in this:
 ```html
@@ -75,7 +75,7 @@ Here, in particular, are the transformations I want to make:
 </body>
 </html>
 ```
-  The form we'll generate goes in place of the `--body--`, and a few lines of jQuery code are added within the `--jquery--` `script` tag. 
+  The form we'll generate goes in place of the ```<!--body-->```, and a few lines of jQuery code are added within the ```<!--jquery-->``` ```script``` tag. 
 
 
 [[Table and Layout Tutorial, Part 2: Resources and Selectors]]
