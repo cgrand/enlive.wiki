@@ -37,7 +37,7 @@ If you use Clojure 1.0 (or 1.1 without Leiningen), git clone this repository (or
 
 h1. Selectors
 
-Selectors are at the core of Enlive, the file @syntax.html@ at the root of the repository is a comprehensive syntax reference "that can also be browsed online":http://enlive.cgrand.net/syntax.html.
+Selectors are at the core of Enlive, the file @syntax.html@ at the root of the repository is a comprehensive syntax reference.
 
 Enlive selectors are simply CSS selectors written in Clojure. A selector is *always surrounded by square brackets*: CSS @div@ is written @[:div]@. @span.bar a#foo@ becomes @[:span.bar :a#foo]@.
 
