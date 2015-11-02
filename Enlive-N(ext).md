@@ -7,7 +7,7 @@ Notes on the direction of Enlive. This is not a road map.
 ## Transformations overhaul
 Currently (Enlive <= 1.x), transformations are not first-order: they have to be put in a template/snippet with a selector.
 
-I think all (or most) of those distinctions should go away: a transformation applies right there in the current context. If one wants to restrict its impact, she must use a HOF to create a new tarnsformation.
+I think all (or most) of those distinctions should go away: a transformation applies right there in the current context. If one wants to restrict its impact, she must use a HOF to create a new transformation.
 
 An important piece of the previous sentence is *current context*. A template sits at the intersection of presentation and data. This is the context of a transformation.
 
