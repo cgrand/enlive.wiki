@@ -13,7 +13,7 @@ h2. Screenscraping examples
 Namespace declaration, import and dependencies:
 
 pre. (ns screenscraping
-  (:use net.cgrand.enlive-html)
+  (:require [net.cgrand.enlive-html :refer :all])
   (:import java.net.URL))
 
 Retrieve the url of the latest "Penny Arcade":http://www.penny-arcade.com/comic/
