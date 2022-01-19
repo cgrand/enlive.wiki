@@ -1,15 +1,4 @@
 <html>
-<head>
-<title>selectors syntax</title>
-<style type='text/css'>
-	code {font-style: normal; font-weight: bold; color: black; background-color: #eee}
-	.syntax { color: #666; font-style: italic;}
-	.syntax dd:before {content: "| "}
-	.css-equiv {font-size: 60%}
-	h3 {margin: 0; font-size: 100%;}
-	pre {margin: 0; margin-left: 1ex; color: #666;}
-	dt {margin-top: 1ex;}</style>
-</head>
 <body>
 <h1><a href="http://github.com/cgrand/enlive/">Enlive</a> selectors syntax</h1>
 <dl class="syntax">
